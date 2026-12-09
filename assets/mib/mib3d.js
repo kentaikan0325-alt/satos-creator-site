@@ -6,8 +6,14 @@
  * Proportions are measured from the art (1 unit = head half-width).
  * Colors can be tuned on the stage element:
  *   data-body="#C2ED75" data-visor="#2E2D2D" data-eye="#F9F0E3" data-feet="#2E2D2D"
+ *
+ * Real 3D file: put it in assets/mib/ and set data-model on the stage, e.g.
+ *   data-model="assets/mib/mib.glb"
+ * It is loaded with GLTFLoader (.glb / .gltf), scaled to the same height, and
+ * its first animation clip (or one named "idle") plays. If loading fails the
+ * primitive model below stays on screen.
  */
-import * as THREE from "../vendor/three.module.min.js";
+import * as THREE from "three";
 
 const stage = document.getElementById("mib-stage");
 if (stage) {
@@ -218,6 +224,35 @@ function start(el) {
   shadow.position.y = 0.002;
   scene.add(shadow);
 
+  // ---------- optional: real model file (.glb / .gltf) ----------
+  let model = null, mixer = null;
+  const modelRig = new THREE.Group();
+  root.add(modelRig);
+  const modelUrl = el.dataset.model;
+  if (modelUrl) {
+    import("../vendor/addons/loaders/GLTFLoader.js").then(({ GLTFLoader }) => {
+      new GLTFLoader().load(modelUrl, (gltf) => {
+        const m = gltf.scene;
+        const box = new THREE.Box3().setFromObject(m);
+        const size = box.getSize(new THREE.Vector3());
+        m.scale.setScalar(2.75 / (size.y || 1));
+        box.setFromObject(m);
+        const c = box.getCenter(new THREE.Vector3());
+        m.position.set(-c.x, -box.min.y, -c.z);
+        root.children.forEach((ch) => { if (ch !== modelRig) ch.visible = false; });
+        modelRig.add(m);
+        if (gltf.animations && gltf.animations.length) {
+          mixer = new THREE.AnimationMixer(m);
+          const clip = gltf.animations.find((a) => /idle/i.test(a.name)) || gltf.animations[0];
+          mixer.clipAction(clip).play();
+        }
+        model = m;
+        el.classList.add("mib-model");
+        draw(performance.now()); kick();
+      }, undefined, (err) => console.warn("MIB model not loaded, keeping the built-in one:", err));
+    }).catch((err) => console.warn("GLTFLoader unavailable:", err));
+  }
+
   // ---------- sizing ----------
   function resize() {
     const w = el.clientWidth || 300, h = el.clientHeight || 360;
@@ -246,9 +281,11 @@ function start(el) {
   window.addEventListener("mib:wave", wave);
 
   // ---------- animation ----------
-  let nextBlink = 2200, blinkStart = -1, lastOpen = 1;
+  let nextBlink = 2200, blinkStart = -1, lastOpen = 1, lastT = 0;
   function draw(now) {
     const t = now / 1000;
+    const dt = lastT ? Math.min(0.1, t - lastT) : 0;
+    lastT = t;
     lookX += (tx - lookX) * 0.08;
     lookY += (ty - lookY) * 0.08;
 
@@ -260,6 +297,14 @@ function start(el) {
     headPivot.rotation.x = lookY * 0.12;
     headPivot.rotation.z = reduceMotion ? 0 : Math.sin(t * 1.2) * 0.025;
     root.rotation.y = lookX * 0.2;
+
+    if (model) {               // real model: gentle bob + turn + its own clip
+      modelRig.position.y = bob;
+      modelRig.rotation.x = lookY * 0.06;
+      if (mixer) mixer.update(dt);
+      renderer.render(scene, camera);
+      return;
+    }
 
     sprout.rotation.z = reduceMotion ? 0 : Math.sin(t * 2.6) * 0.06 - lookX * 0.08;
 

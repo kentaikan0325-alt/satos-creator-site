@@ -1,21 +1,26 @@
 # MIB（ミブ）— サイトの案内役
 
-トップページ（index.html）の3Dキャラクターは `mib3d.js` が Three.js の基本図形だけで組み立てています（モデルファイル・有料素材なし）。
+## 3Dモデルファイルに差し替える（.glb / .gltf）
+1. モデルファイルをこのフォルダに置く（例：`assets/mib/mib.glb`）。
+   - .gltf の場合は、一緒に出てくる .bin や画像も同じフォルダへ。
+2. `index.html` の `<div id="mib-stage" ... data-model="">` を
+   `data-model="assets/mib/mib.glb"` に変える。
 
-3Dの形と色は `mib.png`（公式のMIB画像）を測って合わせています。
+それだけで、Three.jsで作った仮のMIBの代わりにそのファイルが表示されます。
+- 大きさは自動でそろえ、地面に立たせます。
+- アニメーションが入っていれば、`idle` という名前のもの（なければ最初の1つ）が再生されます。
+- 読み込めなかった場合は、仮のMIBがそのまま表示されます。
 
-## 画像
+## 今の仮モデル
+`mib3d.js` が Three.js の基本図形だけで組み立てています（費用なし）。形と色は `mib.png`（公式のMIB画像）を測って合わせています。
+
 | ファイル | 使われる場所 |
 |---|---|
-| `assets/mib/mib.png` | 公式画像（背景透過）。3D が使えないブラウザでの代わりにも使う |
-| `assets/mib/mib-face.png` | 公式画像の顔部分。各セクションの吹き出し横の丸アイコン |
+| `mib.png` | 公式画像（背景透過）。3Dが表示できないブラウザでの代わり |
+| `mib-head.png` | 公式画像の頭部分。吹き出しの横の小さいアイコン |
+| `mib3d.js` | 3D表示とモデル差し替えの処理 |
 
+色の調整は `index.html` の `mib-stage` の属性で：
+`data-body`（黄緑 #C2ED75）、`data-visor`（目元の黒 #2E2D2D）、`data-eye`（目 #F9F0E3）、`data-feet`（足 #2E2D2D）。
 
-## 色を合わせる
-index.html の `<div id="mib-stage" ...>` の属性を変えるだけで3Dの色が変わります。
-- `data-body`：体の黄緑（標準 #C2ED75）
-- `data-visor`：目元の黒い帯（標準 #2E2D2D）
-- `data-eye`：目の色（標準 #F9F0E3）
-- `data-feet`：足の色（標準 #2E2D2D）
-
-頭の形・顔の位置・芽の曲がり方は `mib3d.js` の `headProfile` / `FACE` / `stemCurve` で調整します。
+使っているライブラリ：Three.js r170（MIT、`assets/vendor/`）。
