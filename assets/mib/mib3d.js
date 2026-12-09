@@ -9,7 +9,7 @@
  * when nobody is around. Visitors can:
  *   - tap MIB            -> a reaction (wakes it up if it is sleeping)
  *   - tap the floor      -> MIB walks there
- *   - use the buttons    -> [data-mib-act="wave|jump|spin|walk|phone|books|sleep"]
+ *   - the random button  -> [data-mib-act="random"] (also: wave|jump|spin|walk|phone|books|sleep)
  *   - window event       -> window.dispatchEvent(new Event("mib:wave"))
  *
  * Colors (on the stage element):
@@ -629,7 +629,7 @@ function start(el) {
   function react() {
     lastInput = performance.now();
     if (sleeping) { setAct(wake()); return; }
-    setAct([() => jump(), spin, () => wave()][Math.floor(Math.random() * 3)]());
+    randomAct();
   }
   const hit = new THREE.Vector3();
   el.addEventListener("pointermove", (e) => {
@@ -668,12 +668,20 @@ function start(el) {
     phone: () => tapPhone("walk"), books: () => readBooks("walk"),
     walk: () => walkTo(actor.position.x > 0 ? rand(bounds.x0, -0.6) : rand(0.6, bounds.x1), rand(bounds.z0, 0.5), null, "walk"),
   };
+  // a random motion, never the same one twice in a row
+  let lastPick = "";
+  function randomAct() {
+    const names = Object.keys(ACTS).filter((n) => n !== lastPick);
+    lastPick = names[Math.floor(Math.random() * names.length)];
+    setAct(ACTS[lastPick]());
+  }
   document.querySelectorAll("[data-mib-act]").forEach((b) => b.addEventListener("click", (e) => {
     e.stopPropagation();
     lastInput = performance.now();
     const name = b.getAttribute("data-mib-act");
-    if (sleeping && name !== "sleep") { setAct(wake()); return; }
-    if (ACTS[name]) setAct(ACTS[name]());
+    if (sleeping) { setAct(wake()); return; }
+    if (name === "random") randomAct();
+    else if (ACTS[name]) setAct(ACTS[name]());
   }));
 
   // ---------------------------------------------------------------- frame
