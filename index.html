@@ -104,54 +104,70 @@
   .btn-sm{height:40px;padding:0 16px;font-size:14px}
 
   /* ---------- hero ---------- */
-  .hero{padding:var(--s7) 0 var(--s8)}
-  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);grid-template-areas:"top mib" "bottom mib";column-gap:var(--s8);align-items:center}
-  .hero-top{grid-area:top;align-self:end}
-  .hero-bottom{grid-area:bottom;align-self:start}
-  .mib-card{grid-area:mib}
-  .hero h1{font-size:var(--fs-h1);line-height:1.14;margin-top:var(--s4)}
-  html[lang="ja"] .hero h1{letter-spacing:-.01em;line-height:1.24}
+  .hero{padding:var(--s8) 0 var(--s7)}
+  .hero-copy{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:var(--s8);align-items:end}
+  .hero h1{font-size:var(--fs-h1);line-height:1.1;margin-top:var(--s4)}
+  html[lang="ja"] .hero h1{letter-spacing:-.015em;line-height:1.22}
   .hero h1 mark{background:linear-gradient(transparent 62%,var(--lime) 62%,var(--lime) 92%,transparent 92%);color:inherit;padding:0 .04em}
-  .lead{font-size:var(--fs-l);color:var(--ink-2);max-width:30em;margin-top:var(--s5)}
-  html[lang="ja"] .lead{font-size:17px}
-  .cta{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s6)}
-  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:var(--s7) 0 0;border-top:1px solid var(--line);max-width:520px}
-  .stats div{padding-top:var(--s4)}
-  .stats div + div{padding-left:var(--s5);border-left:1px solid var(--line)}
-  .stats div:first-child{padding-right:var(--s5)}
-  .stats dt{font-size:30px;font-weight:700;line-height:1.1}
-  .stats dt small{font-size:14px;font-weight:600;color:var(--muted);margin-left:2px}
-  .stats dd{margin:6px 0 0;font-size:var(--fs-xs);color:var(--muted);line-height:1.5}
+  .lead{font-size:17px;color:var(--ink-2);max-width:30em}
+  .cta{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s5)}
 
-  /* MIB card */
-  .mib-card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;box-shadow:var(--shadow)}
-  #mib-stage{position:relative;height:440px;cursor:pointer;outline:none;
-    background:radial-gradient(circle at 50% 56%,var(--lime-soft) 0 34%,transparent 34.2%),
-               radial-gradient(circle at 50% 56%,#F9FBF4 0 48%,transparent 48.2%)}
+  /* stage: the small MIB lives here */
+  .stage-card{position:relative;margin-top:var(--s7);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;box-shadow:var(--shadow)}
+  #mib-stage{position:relative;height:340px;cursor:pointer;outline:none;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+    background:linear-gradient(180deg,#FFFFFF 0%,#FAFBF5 52%,#F1F7E4 100%)}
   #mib-stage:focus-visible{box-shadow:inset 0 0 0 2px var(--ink)}
   #mib-stage .mib-canvas{position:absolute;inset:0;width:100%;height:100%}
-  .mib-fallback{position:absolute;inset:24px;display:grid;place-items:center}
-  .mib-fallback img{max-height:100%;width:auto}
+  .mib-fallback{position:absolute;left:50%;bottom:24px;height:72%;transform:translateX(-50%)}
+  .mib-fallback img{height:100%;width:auto}
   #mib-stage.mib-ready .mib-fallback{display:none}
-  .mib-tag{position:absolute;top:var(--s4);left:var(--s4);font-size:var(--fs-xs);font-weight:600;color:var(--muted);background:var(--bg);border-radius:999px;padding:4px 10px}
-  .mib-say{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s4) var(--s5) var(--s5);border-top:1px solid var(--line)}
-  .mib-say p{font-size:15px;line-height:1.6;color:var(--ink)}
-  .mib-say p b{display:block;font-size:var(--fs-xs);font-weight:600;color:var(--muted);letter-spacing:.06em;margin-bottom:2px}
+  .stage-hint{position:absolute;top:var(--s4);left:var(--s4);display:flex;align-items:center;gap:6px;font-size:var(--fs-xs);font-weight:600;color:var(--muted);background:rgba(247,246,241,.9);border-radius:999px;padding:5px 11px 5px 9px;pointer-events:none}
+  .stage-hint svg{width:14px;height:14px;color:var(--green)}
+  .mib-no3d .stage-hint{display:none}
+  .stage-hint{transition:opacity .4s}
+  .mib-used .stage-hint{opacity:0}
+
+  .mib-bubble{position:absolute;left:0;top:0;z-index:3;pointer-events:none;white-space:nowrap;background:var(--ink);color:#fff;font-size:13px;font-weight:600;line-height:1;padding:9px 13px;border-radius:12px;
+    opacity:0;scale:.85;transform-origin:50% 100%;transition:opacity .18s,scale .28s var(--ease)}
+  .mib-bubble::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:inherit;border-radius:2px;transform:translateX(-50%) rotate(45deg)}
+  .mib-bubble.on{opacity:1;scale:1}
+  .mib-z{position:absolute;z-index:2;pointer-events:none;font-weight:700;color:var(--green);line-height:1;animation:mibz 2.4s var(--ease) forwards}
+  @keyframes mibz{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.9}100%{opacity:0;transform:translate(26px,-58px) scale(1.15)}}
+  .mib-ping{position:absolute;z-index:1;pointer-events:none;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid var(--green);animation:mibping .8s var(--ease) forwards}
+  @keyframes mibping{0%{opacity:.8;transform:scale(.2,.08)}100%{opacity:0;transform:scale(1,.38)}}
+
+  .stage-bar{display:flex;align-items:center;gap:var(--s4);padding:var(--s3) var(--s4);border-top:1px solid var(--line)}
+  .stage-bar .who{display:flex;align-items:center;gap:var(--s2);flex:none;font-size:13px;font-weight:600}
+  .stage-bar .who small{font-weight:500;color:var(--muted)}
+  .moves{display:flex;gap:6px;margin-left:auto;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);padding-right:24px}
+  .moves::-webkit-scrollbar{display:none}
+  .moves button{appearance:none;flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px 0 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font:600 13px/1 var(--font);color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,transform .2s var(--ease)}
+  .moves button:hover{background:var(--lime-soft);border-color:#CFE3AA}
+  .moves button:active{transform:scale(.95)}
+  .moves svg{width:16px;height:16px;color:var(--green);flex:none}
 
   .ava{flex:none;width:36px;height:36px;border-radius:50%;background:var(--lime-soft);overflow:hidden}
   .ava img{width:100%;height:100%;object-fit:contain;padding:3px}
 
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:var(--s5) 0 0;max-width:none}
+  .stats div{padding:var(--s2) var(--s5)}
+  .stats div:first-child{padding-left:var(--s1)}
+  .stats div + div{border-left:1px solid var(--line)}
+  .stats dt{font-size:30px;font-weight:700;line-height:1.1}
+  .stats dt small{font-size:14px;font-weight:600;color:var(--muted);margin-left:2px}
+  .stats dd{margin:6px 0 0;font-size:var(--fs-xs);color:var(--muted);line-height:1.5}
+
   @media (max-width:860px){
-    .hero{padding:var(--s5) 0 var(--s4)}
-    .hero-grid{grid-template-columns:1fr;grid-template-areas:"top" "mib" "bottom"}
-    .mib-card{margin-top:var(--s5)}
-    #mib-stage{height:min(78vw,340px)}
-    .lead{margin-top:var(--s5)}
+    .hero{padding:var(--s6) 0 var(--s4)}
+    .hero-copy{grid-template-columns:1fr;row-gap:var(--s5)}
     .cta .btn{flex:1}
-    .stats{margin-top:var(--s6)}
-    #mib-stage{height:min(72vw,300px)}
-    .mib-say{padding:var(--s3) var(--s4) var(--s4)}
-    .mib-say p{font-size:14px}
+    .stage-card{margin-top:var(--s6);border-radius:var(--r)}
+    #mib-stage{height:270px}
+    .stage-bar{padding:var(--s2) var(--s3)}
+    .stage-bar .who{display:none}
+    .moves{margin-left:0}
+    .stats div{padding:var(--s2) var(--s3)}
+    .stats dt{font-size:26px}
     .sec{padding-top:var(--s7)}
     .shop-band{margin-top:var(--s7);padding:var(--s7) 0}
     .ft{margin-top:var(--s8)}
@@ -280,6 +296,34 @@
   .ft-bottom nav{display:flex;gap:var(--s5);flex-wrap:wrap}
   .ft-bottom nav a:hover{color:var(--ink)}
 
+  /* ---------- polish ---------- */
+  .eyebrow .no{font-variant-numeric:tabular-nums;color:var(--ink);margin-right:2px}
+  .eyebrow:has(.no)::before{display:none}
+  .eyebrow .no::after{content:"";display:inline-block;width:18px;height:1px;background:var(--line-2);vertical-align:middle;margin:0 0 0 8px}
+  /* app icons read as real app tiles */
+  .icon{background:var(--ink);color:var(--lime);border-radius:15px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 6px 14px -8px rgba(22,23,15,.5)}
+  div.app .icon{background:#2C2E24;color:#A9CC6A}
+  /* soft light that follows the pointer on cards */
+  .app,.card,.prod{--mx:50%;--my:50%;isolation:isolate}
+  a.app::after,a.card:not(.days)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .3s;
+    background:radial-gradient(240px circle at var(--mx) var(--my),rgba(194,237,117,.22),transparent 70%)}
+  a.app:hover::after,a.card:hover::after{opacity:1}
+  .card{position:relative}
+  a.days::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(280px circle at var(--mx) var(--my),rgba(194,237,117,.14),transparent 70%)}
+  a.days:hover::after{opacity:1}
+  /* 100 dots fill in when the card comes into view */
+  .js .days .dots i.on,.js .days .dots i.today{background:rgba(255,255,255,.12);box-shadow:none;transition:background .3s,box-shadow .3s;transition-delay:calc(var(--i) * 40ms)}
+  .js .days.in .dots i.on{background:var(--lime)}
+  .js .days.in .dots i.today{background:var(--lime);box-shadow:0 0 0 3px rgba(194,237,117,.28);animation:pulse 2s 1.2s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 5px rgba(194,237,117,.12)}}
+  /* footer sign-off */
+  .bye{display:flex;align-items:center;justify-content:space-between;gap:var(--s5);flex-wrap:wrap;padding-bottom:var(--s6);margin-bottom:var(--s6);border-bottom:1px solid var(--line)}
+  .bye h2{font-size:var(--fs-h2);line-height:1.25;display:flex;align-items:center;gap:var(--s4)}
+  .bye .ava{width:56px;height:56px;animation:bob 3s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-4px) rotate(-4deg)}}
+  .totop .ar{display:inline-block;transition:transform .25s var(--ease)}
+  .totop:hover .ar{transform:translateY(-3px)}
+
   /* ---------- reveal ---------- */
   .js .rv{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
   .js .rv.in{opacity:1;transform:none}
@@ -332,42 +376,52 @@
 <main id="top">
   <!-- ================= Hero ================= -->
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-top">
-        <p class="eyebrow">Sato's creator · Portfolio</p>
-        <h1>
-          <span class="ja"><span class="nowrap">作ったものを、</span><br /><span class="nowrap"><mark>ここに</mark>並べています。</span></span>
-          <span class="en">Things I made,<br />all in <mark>one place</mark>.</span>
-        </h1>
+    <div class="wrap">
+      <div class="hero-copy">
+        <div>
+          <p class="eyebrow">Sato's creator · Portfolio</p>
+          <h1>
+            <span class="ja"><span class="nowrap">作ったものを、</span><br /><span class="nowrap"><mark>ここに</mark>並べています。</span></span>
+            <span class="en">Things I made,<br />all in <mark>one place</mark>.</span>
+          </h1>
+        </div>
+        <div>
+          <p class="lead">
+            <span class="ja">AIと一緒に、iPhoneアプリとWebツールを作って公開しています。100日チャレンジの記録や、Substack・noteでの発信もここから。</span>
+            <span class="en">I build and ship iPhone apps and small web tools with AI. My 100-day challenge and my writing on Substack and note live here too.</span>
+          </p>
+          <div class="cta">
+            <a class="btn btn-dark" href="#works"><span class="ja">作ったものを見る</span><span class="en">See the work</span><span class="ar" aria-hidden="true">→</span></a>
+            <a class="btn btn-line" href="#shop"><span class="ja">本とガイド</span><span class="en">Books &amp; guides</span></a>
+          </div>
+        </div>
       </div>
 
-      <div class="mib-card">
+      <div class="stage-card">
         <!-- 3D MIB. To use a real model file: data-model="assets/mib/mib.glb" -->
         <div id="mib-stage" role="img" tabindex="0" aria-label="MIB" data-model="" data-body="#C2ED75" data-visor="#2E2D2D" data-eye="#F9F0E3" data-feet="#2E2D2D">
           <div class="mib-fallback"><img src="assets/mib/mib.png" alt="" width="508" height="700" /></div>
-          <span class="mib-tag"><span class="ja">タップで手をふります</span><span class="en">Tap to wave</span></span>
+          <p class="stage-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 11a1.5 1.5 0 0 1 3 0v3.5a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.8-2.4L4.3 15a1.5 1.5 0 0 1 2.3-1.9L9 15.5"/></svg><span class="ja">床をタップすると、MIBがそこへ歩きます</span><span class="en">Tap the floor and MIB walks there</span></p>
         </div>
-        <div class="mib-say" aria-live="polite">
-          <span class="ava" aria-hidden="true"><img src="assets/mib/mib-head.png" alt="" width="36" height="36" /></span>
-          <p><b>MIB</b><span class="ja">こんにちは、MIB（ミブ）です。Sato's creatorが作ったものを案内します。</span><span class="en">Hi, I'm MIB. Let me show you around what Sato's creator has made.</span></p>
+        <div class="stage-bar">
+          <span class="who"><span class="ava" aria-hidden="true"><img src="assets/mib/mib-head.png" alt="" width="36" height="36" /></span><span>MIB <small><span class="ja">案内役</span><span class="en">your guide</span></small></span></span>
+          <div class="moves" role="group" aria-label="MIB">
+            <button type="button" data-mib-act="wave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11.5V6a1.5 1.5 0 0 1 3 0v4.5"/><path d="M10 10V4.5a1.5 1.5 0 0 1 3 0V10"/><path d="M13 10V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5a6 6 0 0 1-5-2.7L4 14.6a1.5 1.5 0 0 1 2.5-1.7L8 14.5"/></svg><span class="ja">手をふる</span><span class="en">Wave</span></button>
+            <button type="button" data-mib-act="jump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 20.5c2-1.5 4.3-2 7-2s5 .5 7 2"/></svg><span class="ja">ジャンプ</span><span class="en">Jump</span></button>
+            <button type="button" data-mib-act="spin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4.5h-4.5"/></svg><span class="ja">くるっ</span><span class="en">Spin</span></button>
+            <button type="button" data-mib-act="walk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.5c0-2 1-3 2.5-3s2 1.2 2 3-.8 3-2.2 3S4 18.3 4 16.5Z"/><path d="M13.5 9c0-2 1-3 2.5-3s2 1.2 2 3-.8 3-2.2 3-2.3-1.2-2.3-3Z"/></svg><span class="ja">歩く</span><span class="en">Walk</span></button>
+            <button type="button" data-mib-act="phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span class="ja">アプリを作る</span><span class="en">Make apps</span></button>
+            <button type="button" data-mib-act="books"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V6a2 2 0 0 1 2-2h12v13H6a2 2 0 0 0-2 2.5Z"/><path d="M6 21h12v-4"/></svg><span class="ja">本を読む</span><span class="en">Books</span></button>
+            <button type="button" data-mib-act="sleep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><span class="ja">おやすみ</span><span class="en">Nap</span></button>
+          </div>
         </div>
       </div>
 
-      <div class="hero-bottom">
-        <p class="lead">
-          <span class="ja">AIと一緒に、iPhoneアプリとWebツールを作って公開しています。100日チャレンジの記録や、Substack・noteでの発信もここから。</span>
-          <span class="en">I build and ship iPhone apps and small web tools with AI. My 100-day challenge and my writing on Substack and note live here too.</span>
-        </p>
-        <div class="cta">
-          <a class="btn btn-dark" href="#works"><span class="ja">作ったものを見る</span><span class="en">See the work</span><span class="ar" aria-hidden="true">→</span></a>
-          <a class="btn btn-line" href="#shop"><span class="ja">本とガイド</span><span class="en">Books &amp; guides</span></a>
-        </div>
-        <dl class="stats">
-          <div><dt class="num">6</dt><dd><span class="ja">公開中のアプリ</span><span class="en">Apps live</span></dd></div>
-          <div><dt class="num"><span data-day>1</span><small>/100</small></dt><dd><span class="ja">チャレンジ</span><span class="en">Challenge day</span></dd></div>
-          <div><dt class="num">2</dt><dd><span class="ja">本・ガイド</span><span class="en">Books &amp; guides</span></dd></div>
-        </dl>
-      </div>
+      <dl class="stats">
+        <div><dt class="num">6</dt><dd><span class="ja">公開中のアプリ</span><span class="en">Apps live</span></dd></div>
+        <div><dt class="num"><span data-day>1</span><small>/100</small></dt><dd><span class="ja">チャレンジ</span><span class="en">Challenge day</span></dd></div>
+        <div><dt class="num">2</dt><dd><span class="ja">本・ガイド</span><span class="en">Books &amp; guides</span></dd></div>
+      </dl>
     </div>
   </section>
 
@@ -376,7 +430,7 @@
     <div class="wrap">
       <div class="sec-head rv">
         <div>
-          <p class="eyebrow">Works</p>
+          <p class="eyebrow"><span class="no">01</span>Works</p>
           <h2><span class="ja">App Storeで<wbr />公開中の<wbr />アプリ</span><span class="en">Apps on the App Store</span></h2>
         </div>
       </div>
@@ -465,7 +519,7 @@
     <div class="wrap">
       <div class="sec-head rv">
         <div>
-          <p class="eyebrow">Shop</p>
+          <p class="eyebrow"><span class="no">02</span>Shop</p>
           <h2><span class="ja">本とガイド</span><span class="en">Books &amp; guides</span></h2>
         </div>
       </div>
@@ -511,7 +565,7 @@
     <div class="wrap">
       <div class="sec-head rv">
         <div>
-          <p class="eyebrow">Web</p>
+          <p class="eyebrow"><span class="no">03</span>Web</p>
           <h2><span class="ja">ブラウザで<wbr />使えるもの</span><span class="en">Tools in your browser</span></h2>
         </div>
       </div>
@@ -541,6 +595,10 @@
 
 <footer class="ft">
   <div class="wrap">
+    <div class="bye">
+      <h2><span class="ava" aria-hidden="true"><img src="assets/mib/mib-head.png" alt="" width="56" height="56" /></span><span><span class="ja">見てくれて、<wbr />ありがとう。</span><span class="en">Thanks for stopping by.</span></span></h2>
+      <a class="btn btn-line btn-sm totop" href="#top"><span class="ja">いちばん上へ</span><span class="en">Back to top</span><span class="ar" aria-hidden="true">↑</span></a>
+    </div>
     <div class="ft-top">
       <a class="brand" href="#top"><img src="logo.png" alt="" width="32" height="32" />Sato's creator</a>
       <div class="sns">
@@ -593,9 +651,18 @@
   var dots = document.getElementById("dots");
   if (dots) {
     var html = "";
-    for (var i = 1; i <= 100; i++) html += '<i class="' + (i < day ? "on" : i === day ? "today" : "") + '"></i>';
+    for (var i = 1; i <= 100; i++) html += '<i style="--i:' + Math.min(i, day) + '" class="' + (i < day ? "on" : i === day ? "today" : "") + '"></i>';
     dots.innerHTML = html;
   }
+
+  /* soft light follows the pointer on cards */
+  document.querySelectorAll("a.app, a.card").forEach(function(c){
+    c.addEventListener("pointermove", function(e){
+      var r = c.getBoundingClientRect();
+      c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      c.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
 
   /* reveal on scroll (content is never left hidden) */
   var els = document.querySelectorAll(".rv");
