@@ -55,6 +55,9 @@
 
   /* ---------- ナビ：下に進むと隠れ、戻ると出る ---------- */
   var bar = $('.bar'), lastY = scrollY;
+  var prog = doc.createElement('div');
+  prog.className = 'progress'; prog.setAttribute('aria-hidden', 'true');
+  if (!reduce) doc.body.appendChild(prog);
 
   /* ---------- スクロール連動（1フレームに1回だけ計算） ---------- */
   var hero = $('[data-hero]');
@@ -86,6 +89,10 @@
   function frame() {
     ticking = false;
     var y = scrollY, vh = innerHeight;
+    if (!reduce) {
+      var max = doc.documentElement.scrollHeight - vh;
+      prog.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+    }
 
     if (bar && !root.classList.contains('menu-open')) {
       if (y > lastY + 6 && y > 240) bar.classList.add('hide');

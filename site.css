@@ -274,6 +274,29 @@ html:not(.js) .steps li::after{transform:none}
 .js .hero .ln>span,.js .phero .ln>span{transition-delay:calc(var(--t0) + .15s + var(--d,0)*.09s)}
 .js .hero [data-fade],.js .phero [data-fade]{transition-delay:calc(var(--t0) + .35s + var(--d,0)*.08s)}
 
+
+/* ---------- motion refresh (2026-12-13) ---------- */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:160;background:linear-gradient(90deg,var(--klein-soft),var(--klein));transform-origin:0 50%;transform:scaleX(0)}
+.cell{transition:background .35s}
+.cell:hover{background:rgba(31,43,214,.045)}
+.dark .cell:hover{background:rgba(140,147,255,.08)}
+.plan{transition:transform .45s var(--ease),box-shadow .45s}
+.plan:hover{transform:translateY(-5px);box-shadow:0 18px 36px -18px rgba(0,0,0,.35)}
+.shot .frame{transition:transform .5s var(--ease),box-shadow .5s}
+.shot:hover .frame{transform:translateY(-5px);box-shadow:0 20px 38px -20px rgba(0,0,0,.4)}
+.appcard{transition:background .35s,transform .45s var(--ease)}
+.appcard:hover{transform:translateY(-4px)}
+.appcard img{transition:transform .45s var(--ease)}
+.appcard:hover img{transform:rotate(-5deg) scale(1.06)}
+.sec-head h2,.phero h1{transition:letter-spacing .6s var(--ease)}
+.foot .mail{background:linear-gradient(currentColor,currentColor) left bottom/0% 3px no-repeat;transition:color .3s,background-size .6s var(--ease);padding-bottom:6px}
+.foot .mail:hover{background-size:100% 3px}
+@media (prefers-reduced-motion:reduce){
+  .progress{display:none}
+  .plan,.shot .frame,.appcard,.appcard img{transition:none}
+  .plan:hover,.shot:hover .frame,.appcard:hover,.appcard:hover img{transform:none}
+}
+
 /* App Storeダウンロードカード（Made here） */
 .appdl{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--ink);margin-bottom:clamp(30px,4vw,52px)}
 .appcard{background:var(--bone);padding:clamp(20px,2.6vw,32px);text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:12px;transition:background .35s}
