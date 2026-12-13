@@ -4,7 +4,7 @@
  * Built only from Three.js primitives (no model files, no paid assets) and
  * measured from the official art (assets/mib/mib.png).
  *
- * MIB lives on a small stage. On its own it walks around, looks around,
+ * MIB lives in the hero, among seven pillars of light. On its own it walks around, looks around,
  * taps the phone (apps), sits by the books, jumps, spins, and falls asleep
  * when nobody is around. Visitors can:
  *   - tap MIB            -> a reaction (wakes it up if it is sleeping)
@@ -43,13 +43,14 @@ function start(el) {
   };
   const lang = () => (document.documentElement.lang === "en" ? "en" : "ja");
   const rand = (a, b) => a + Math.random() * (b - a);
+  const lerp = (a, b, t) => a + (b - a) * t;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const ease = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
   const angDiff = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
 
   // ---------------------------------------------------------------- renderer
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.domElement.setAttribute("aria-hidden", "true");
   renderer.domElement.className = "mib-canvas";
@@ -61,13 +62,16 @@ function start(el) {
   camera.position.set(0, CAM_Y, CAM_Z);
   camera.lookAt(0, LOOK_Y, 0);
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xd8e6c0, 2.1));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xa99be0, 2.0));
   const key = new THREE.DirectionalLight(0xffffff, 1.05);
   key.position.set(-3, 6, 5);
   scene.add(key);
   const fill = new THREE.DirectionalLight(0xffffff, 0.35);
   fill.position.set(4, 1.5, 4);
   scene.add(fill);
+  const rim = new THREE.DirectionalLight(0x8b5cf6, 5);   // the pillars behind MIB
+  rim.position.set(3, 3, -6);
+  scene.add(rim);
 
   const mGreen = new THREE.MeshStandardMaterial({ color: C.body, roughness: 0.85, metalness: 0 });
   const mFeet = new THREE.MeshStandardMaterial({ color: C.feet, roughness: 0.7, metalness: 0 });
@@ -107,17 +111,67 @@ function start(el) {
       const u = (i + 0.5) / 48, v = (j + 0.5) / 9;
       const side = Math.min(1, Math.min(u, 1 - u) * 5);
       const depth = Math.min(1, v * 1.6) * Math.min(1, (1 - v) * 4);
-      x.fillStyle = `rgba(61,106,16,${0.24 * side * depth})`;
+      x.fillStyle = `rgba(167,139,250,${0.55 * side * depth})`;
       x.beginPath(); x.arc(u * 1024, v * 256, 2.4, 0, Math.PI * 2); x.fill();
     }
     const t = new THREE.CanvasTexture(c);
     t.anisotropy = 8;
     return t;
   })();
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(32, 6), new THREE.MeshBasicMaterial({ map: floorTex, transparent: true, depthWrite: false }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(32, 8), new THREE.MeshBasicMaterial({ map: floorTex, transparent: true, depthWrite: false }));
   floor.rotation.x = -Math.PI / 2;
-  floor.position.set(0, 0, -0.2);
+  floor.position.set(0, 0, -0.8);
   scene.add(floor);
+
+  // ---------------------------------------------------------------- seven pillars of light
+  function glowTex(w, h, paint) {
+    const c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    const x = c.getContext("2d"), img = x.createImageData(w, h);
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) img.data.set(paint(i / (w - 1) * 2 - 1, j / (h - 1)), (j * w + i) * 4);
+    x.putImageData(img, 0, 0);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }
+  const beamTex = glowTex(128, 256, (u, v) => {           // v: 0 = top, 1 = floor
+    const edge = 1 - Math.abs(u);
+    const core = Math.exp(-u * u * 1100), halo = (Math.exp(-u * u * 60) * 0.4 + Math.exp(-u * u * 7) * 0.26) * edge;
+    const fade = Math.min(1, (1 - v) * 40);
+    return [lerp(132, 96, v) + 95 * core, lerp(66, 84, v) + 110 * core, 246 + 9 * core, 255 * Math.min(1, core + halo) * fade];
+  });
+  const poolTex = glowTex(128, 128, (u, v) => {
+    const d = Math.hypot(u, v * 2 - 1);
+    return [139, 92, 246, 255 * Math.pow(Math.max(0, 1 - d), 2.4)];
+  });
+  const glowMat = (map) => new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+  // at: share of the screen width (wide / phone), z: depth, w: thickness, o: brightness
+  const PILLARS = [
+    { at: [0.05, 0.06], z: -7.0, w: 1.6, o: 0.35 },
+    { at: [0.47, 0.24], z: -5.0, w: 1.3, o: 0.5 },
+    { at: [0.565, 0.42], z: -1.1, w: 1.7, o: 0.85 },
+    { at: [0.66, 0.6], z: -6.0, w: 2.6, o: 0.6 },
+    { at: [0.765, 0.74], z: -2.4, w: 1.5, o: 0.9 },
+    { at: [0.87, 0.86], z: -0.5, w: 1.9, o: 1 },
+    { at: [0.965, 0.97], z: -4.0, w: 2.2, o: 0.7 },
+  ].map((d) => {
+    const beam = new THREE.Mesh(new THREE.PlaneGeometry(d.w * 2, 30), glowMat(beamTex));
+    const pool = new THREE.Mesh(new THREE.PlaneGeometry(d.w * 2.6, d.w * 1.5), glowMat(poolTex));
+    beam.position.set(0, 15, d.z);
+    pool.rotation.x = -Math.PI / 2;
+    pool.position.set(0, 0.002, d.z);
+    scene.add(beam, pool);
+    return { ...d, beam, pool };
+  });
+  function lightPillars(t) {
+    PILLARS.forEach((p, i) => {
+      const near = Math.exp(-Math.pow(p.beam.position.x - actor.position.x, 2) * 0.9) * (p.z > -3 ? 0.45 : 0.15);
+      const breathe = reduceMotion ? 0.9 : 0.84 + 0.16 * Math.sin(t * (0.5 + i * 0.07) + i * 1.9);
+      const a = Math.min(1, p.o * dim * breathe + near);    // a pillar lights up when MIB walks past
+      p.beam.material.opacity = a;
+      p.pool.material.opacity = a * 0.8;
+    });
+  }
 
   // ---------------------------------------------------------------- MIB
   const actor = new THREE.Group();      // place on the floor + facing
@@ -345,19 +399,34 @@ function start(el) {
   books.add(shadowMesh(2.0, 1.4, 0.2));
 
   // ---------------------------------------------------------------- layout
-  let phoneX = 3, booksX = -3;
-  const bounds = { x0: -3, x1: 3, z0: -1.1, z1: 0.9 };
-  function layout() {
+  // The canvas fills the whole hero, so the view is set in pixels: how tall MIB is,
+  // how far the floor sits above the bottom edge, and which part MIB walks in.
+  let phoneX = 3, booksX = -3, dim = 1;
+  const bounds = { x0: -3, x1: 3, z0: -2, z1: 0.9 };
+  function layout(w, h) {
+    const wide = w >= 860;
+    const mibPx = wide ? clamp(h * 0.33, 210, 320) : clamp(w * 0.46, 140, 230);
+    const floorPx = wide ? 120 : 112;
+    const centerX = wide ? w * 0.7 : w * 0.5;
+    const halfPx = wide ? Math.min(w * 0.27, 520) : w * 0.5;
+    const unit = 2.9 / mibPx;                             // world units per pixel at MIB's distance
     const dist = Math.hypot(CAM_Z, CAM_Y - LOOK_Y);
-    const halfW = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * dist * camera.aspect;
-    const usable = Math.max(1.6, halfW - 1.0);
-    phoneX = Math.min(usable, 5.6);
-    booksX = -Math.min(usable, 5.4);
+    camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan((h * unit) / 2 / dist));
+    camera.aspect = w / h;
+    camera.setViewOffset(w, h, w / 2 - centerX, h / 2 - (h - floorPx - LOOK_Y / unit), w, h);
+
+    const usable = Math.max(0.9, halfPx * unit - 1.0);
+    phoneX = usable; booksX = -usable;
     phone.position.set(phoneX, 0, -0.75);
     phone.rotation.y = -0.38;
     books.position.set(booksX, 0, -0.55);
     bounds.x0 = -usable; bounds.x1 = usable;
-    floor.scale.x = Math.max(0.5, (halfW * 2.1) / 32);
+    floor.scale.x = Math.max(0.5, (w * unit * 1.5) / 32);
+    dim = wide ? 1 : 0.7;
+    for (const p of PILLARS) {
+      const x = (p.at[wide ? 0 : 1] * w - centerX) * unit * ((dist - p.z) / dist);
+      p.beam.position.x = p.pool.position.x = x;
+    }
   }
 
   // ---------------------------------------------------------------- bubble + Zzz (HTML, so text stays crisp)
@@ -638,6 +707,12 @@ function start(el) {
     if (ray.ray.intersectPlane(groundPlane, hit)) lookTX = clamp((hit.x - actor.position.x) * 0.25, -0.8, 0.8);
   }, { passive: true });
   el.addEventListener("pointerleave", () => { pointerIn = false; });
+  // the viewpoint drifts with the pointer or finger, so the pillars move in depth
+  let camTX = 0, camTY = 0, camX = 0, camY = 0;
+  if (!reduceMotion) window.addEventListener("pointermove", (e) => {
+    camTX = (e.clientX / window.innerWidth - 0.5) * 2;
+    camTY = (e.clientY / window.innerHeight - 0.5) * 2;
+  }, { passive: true });
   el.addEventListener("click", (e) => {
     if (e.target.closest("[data-mib-act]")) return;
     aim(e);
@@ -744,6 +819,13 @@ function start(el) {
     mibShadow.scale.setScalar(1 - Math.min(0.5, rig.position.y * 0.45));
 
     if (mixer) mixer.update(dt);
+    const follow = 1 - Math.exp(-dt * 3);
+    camX += (camTX - camX) * follow; camY += (camTY - camY) * follow;
+    const sway = reduceMotion ? 0 : Math.sin(t * 0.35) * 0.35;
+    camera.position.set(camX * 1.5 + sway, CAM_Y - camY * 0.5, CAM_Z);
+    camera.lookAt(0, LOOK_Y, 0);
+    camera.updateMatrixWorld();
+    lightPillars(t);
     renderer.render(scene, camera);
 
     if (bubbleUntil) {
@@ -774,9 +856,7 @@ function start(el) {
   function resize() {
     const w = el.clientWidth || 600, h = el.clientHeight || 280;
     renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    layout();
+    layout(w, h);
     actor.position.x = clamp(actor.position.x, bounds.x0, bounds.x1);
     if (!running) draw(performance.now());
   }
