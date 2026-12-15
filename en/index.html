@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sato's creator — Japan Expansion for Overseas Creators</title>
+<meta name="description" content="We localize your long-form videos into Japanese short-form clips for TikTok and YouTube Shorts. Zero upfront cost, 50:50 revenue share to start.">
+<style>
+  :root{
+    --bg:#06030f;
+    --bg2:#0d0620;
+    --panel:rgba(24,12,52,.62);
+    --panel-border:rgba(167,139,250,.28);
+    --violet:#8b5cf6;
+    --violet-bright:#c4b5fd;
+    --violet-glow:rgba(139,92,246,.55);
+    --text:#f5f3ff;
+    --muted:#b8b0d8;
+    --muted2:#8f87b8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(1100px 620px at 82% -8%, rgba(124,58,237,.34), transparent 62%),
+      radial-gradient(900px 560px at -12% 34%, rgba(76,29,149,.30), transparent 60%),
+      radial-gradient(800px 520px at 55% 108%, rgba(109,40,217,.22), transparent 62%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 52%, var(--bg) 100%);
+    color:var(--text);
+    font-family:"Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", sans-serif;
+    line-height:1.65;
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      linear-gradient(rgba(167,139,250,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(167,139,250,.045) 1px, transparent 1px);
+    background-size:72px 72px;
+    mask-image:radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 78%);
+    -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 78%);
+  }
+  .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* header */
+  header{padding:28px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .brand{font-weight:800;letter-spacing:.14em;font-size:15px;text-transform:uppercase}
+  .brand span{color:var(--violet-bright);text-shadow:0 0 18px var(--violet-glow)}
+  .header-cta{
+    color:var(--text);text-decoration:none;font-size:14px;font-weight:700;
+    border:1px solid var(--panel-border);border-radius:999px;padding:10px 20px;
+    background:rgba(139,92,246,.12);backdrop-filter:blur(8px);
+    transition:.25s;
+  }
+  .header-cta:hover{background:rgba(139,92,246,.30);box-shadow:0 0 26px var(--violet-glow)}
+
+  /* hero */
+  .hero{padding:86px 0 70px;text-align:left}
+  .eyebrow{
+    display:inline-block;font-size:12px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--violet-bright);border:1px solid var(--panel-border);border-radius:999px;
+    padding:8px 18px;background:rgba(139,92,246,.10);margin-bottom:30px;
+    box-shadow:0 0 30px rgba(139,92,246,.22) inset;
+  }
+  h1{
+    font-size:clamp(44px,8.4vw,96px);line-height:1.02;font-weight:900;letter-spacing:-.02em;
+    text-transform:uppercase;
+  }
+  h1 .glow{
+    color:transparent;
+    background:linear-gradient(92deg,#e9d5ff 0%,#a78bfa 42%,#7c3aed 78%,#c4b5fd 100%);
+    -webkit-background-clip:text;background-clip:text;
+    filter:drop-shadow(0 0 26px rgba(139,92,246,.55));
+  }
+  .hero p.lead{
+    margin-top:30px;font-size:clamp(17px,2.3vw,22px);color:var(--muted);max-width:760px;
+  }
+  .hero p.lead strong{color:var(--text)}
+  .hero-actions{margin-top:40px;display:flex;gap:16px;flex-wrap:wrap}
+  .btn-primary{
+    display:inline-block;text-decoration:none;font-weight:800;font-size:16px;color:#fff;
+    background:linear-gradient(92deg,#7c3aed,#8b5cf6 55%,#a78bfa);
+    padding:16px 34px;border-radius:999px;
+    box-shadow:0 0 0 1px rgba(196,181,253,.35), 0 12px 44px rgba(124,58,237,.55);
+    transition:.25s;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(196,181,253,.6), 0 18px 56px rgba(124,58,237,.75)}
+  .btn-ghost{
+    display:inline-block;text-decoration:none;font-weight:700;font-size:16px;color:var(--violet-bright);
+    border:1px solid var(--panel-border);padding:16px 34px;border-radius:999px;
+    background:rgba(139,92,246,.08);backdrop-filter:blur(8px);transition:.25s;
+  }
+  .btn-ghost:hover{background:rgba(139,92,246,.20);box-shadow:0 0 30px rgba(139,92,246,.35)}
+  .hero-note{margin-top:20px;font-size:14px;color:var(--muted2)}
+
+  /* sections */
+  section{padding:64px 0}
+  .kicker{font-size:12px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:var(--violet-bright);margin-bottom:16px}
+  h2{font-size:clamp(30px,4.6vw,50px);line-height:1.12;font-weight:900;letter-spacing:-.01em;text-transform:uppercase}
+  h2 .glow{color:var(--violet-bright);text-shadow:0 0 24px var(--violet-glow)}
+  .section-lead{margin-top:18px;color:var(--muted);font-size:17px;max-width:820px}
+
+  .grid{display:grid;gap:20px;margin-top:40px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:860px){.grid-3,.grid-2{grid-template-columns:1fr}}
+
+  .card{
+    background:var(--panel);border:1px solid var(--panel-border);border-radius:22px;
+    padding:30px 28px;backdrop-filter:blur(14px);
+    box-shadow:0 24px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.02) inset;
+    transition:.3s;
+  }
+  .card:hover{border-color:rgba(196,181,253,.55);box-shadow:0 24px 60px rgba(0,0,0,.45), 0 0 42px rgba(139,92,246,.30)}
+  .card .num{
+    font-size:13px;font-weight:900;letter-spacing:.28em;color:var(--violet-bright);
+    text-shadow:0 0 16px var(--violet-glow);margin-bottom:14px;
+  }
+  .card h3{font-size:21px;font-weight:800;line-height:1.3;margin-bottom:12px}
+  .card p{color:var(--muted);font-size:15.5px}
+  .card p strong{color:var(--text)}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+  @media(max-width:860px){.stats{grid-template-columns:1fr}}
+  .stat{
+    text-align:left;background:var(--panel);border:1px solid var(--panel-border);
+    border-radius:22px;padding:30px 28px;backdrop-filter:blur(14px);
+  }
+  .stat .big{
+    font-size:clamp(38px,5vw,56px);font-weight:900;line-height:1;
+    color:transparent;background:linear-gradient(92deg,#ede9fe,#a78bfa 60%,#7c3aed);
+    -webkit-background-clip:text;background-clip:text;
+    filter:drop-shadow(0 0 20px rgba(139,92,246,.5));
+  }
+  .stat .label{margin-top:12px;color:var(--muted);font-size:15px}
+
+  /* sample slots */
+  .samples{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+  @media(max-width:860px){.samples{grid-template-columns:1fr}}
+  .sample{
+    border:1px dashed rgba(167,139,250,.45);border-radius:22px;
+    background:linear-gradient(180deg, rgba(76,29,149,.28), rgba(13,6,32,.55));
+    aspect-ratio:9/13;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:24px;position:relative;overflow:hidden;
+  }
+  .sample::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(420px 300px at 50% 18%, rgba(139,92,246,.30), transparent 65%);
+  }
+  .sample .play{
+    position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);
+    width:74px;height:74px;border-radius:50%;
+    border:1px solid rgba(196,181,253,.6);background:rgba(124,58,237,.28);
+    box-shadow:0 0 44px rgba(139,92,246,.55);backdrop-filter:blur(6px);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .sample .play::after{
+    content:"";border-style:solid;border-width:11px 0 11px 18px;
+    border-color:transparent transparent transparent #ede9fe;margin-left:5px;
+    filter:drop-shadow(0 0 10px rgba(196,181,253,.9));
+  }
+  .sample .tag{position:relative;font-size:11px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--violet-bright);margin-bottom:8px}
+  .sample h3{position:relative;font-size:19px;font-weight:800;line-height:1.35}
+  .sample p{position:relative;color:var(--muted);font-size:14px;margin-top:8px}
+  .sample-note{margin-top:18px;color:var(--muted2);font-size:14px}
+
+  /* how it works */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
+  @media(max-width:960px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--panel);border:1px solid var(--panel-border);border-radius:22px;padding:28px 24px;backdrop-filter:blur(14px)}
+  .step .n{
+    width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:18px;color:#fff;margin-bottom:18px;
+    background:linear-gradient(135deg,#7c3aed,#a78bfa);
+    box-shadow:0 0 30px rgba(139,92,246,.6);
+  }
+  .step h3{font-size:18px;font-weight:800;margin-bottom:10px}
+  .step p{color:var(--muted);font-size:15px}
+
+  /* pricing */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px;align-items:stretch}
+  @media(max-width:960px){.plans{grid-template-columns:1fr}}
+  .plan{
+    background:var(--panel);border:1px solid var(--panel-border);border-radius:26px;
+    padding:36px 30px;backdrop-filter:blur(14px);display:flex;flex-direction:column;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .plan.featured{
+    border-color:rgba(196,181,253,.75);
+    background:linear-gradient(180deg, rgba(124,58,237,.30), rgba(24,12,52,.72));
+    box-shadow:0 0 60px rgba(124,58,237,.45), 0 24px 60px rgba(0,0,0,.5);
+    transform:translateY(-10px);
+  }
+  @media(max-width:960px){.plan.featured{transform:none}}
+  .plan .badge{
+    align-self:flex-start;font-size:11px;font-weight:900;letter-spacing:.26em;text-transform:uppercase;
+    color:#fff;background:linear-gradient(92deg,#7c3aed,#a78bfa);
+    padding:7px 14px;border-radius:999px;margin-bottom:20px;
+    box-shadow:0 0 26px rgba(139,92,246,.65);
+  }
+  .plan .badge.plain{background:rgba(139,92,246,.16);color:var(--violet-bright);box-shadow:none;border:1px solid var(--panel-border)}
+  .plan h3{font-size:23px;font-weight:900;line-height:1.25}
+  .plan .price{margin:20px 0 6px;font-size:clamp(34px,4vw,46px);font-weight:900;line-height:1.05}
+  .plan .price small{font-size:15px;font-weight:700;color:var(--muted)}
+  .plan .split{color:var(--violet-bright);font-weight:800;font-size:16px;margin-bottom:18px;text-shadow:0 0 16px rgba(139,92,246,.45)}
+  .plan ul{list-style:none;margin-top:6px;flex:1}
+  .plan li{color:var(--muted);font-size:15.5px;padding:9px 0 9px 30px;position:relative;border-top:1px solid rgba(167,139,250,.14)}
+  .plan li::before{
+    content:"";position:absolute;left:2px;top:17px;width:14px;height:8px;
+    border-left:3px solid var(--violet-bright);border-bottom:3px solid var(--violet-bright);
+    transform:rotate(-45deg);filter:drop-shadow(0 0 6px var(--violet-glow));
+  }
+  .plan li strong{color:var(--text)}
+  .pricing-note{margin-top:22px;color:var(--muted2);font-size:14.5px;max-width:860px}
+
+  /* CTA */
+  .cta{
+    margin:30px 0 90px;text-align:center;border-radius:32px;padding:70px 30px;
+    background:
+      radial-gradient(700px 380px at 50% -10%, rgba(139,92,246,.42), transparent 65%),
+      linear-gradient(180deg, rgba(76,29,149,.34), rgba(13,6,32,.75));
+    border:1px solid rgba(196,181,253,.45);
+    box-shadow:0 0 80px rgba(124,58,237,.35), 0 30px 70px rgba(0,0,0,.5);
+  }
+  .cta h2{max-width:820px;margin:0 auto}
+  .cta p{margin:22px auto 0;color:var(--muted);font-size:17px;max-width:680px}
+  .cta .hero-actions{justify-content:center}
+  .cta .mail{margin-top:24px;font-size:15px;color:var(--muted)}
+  .cta .mail a{color:var(--violet-bright);font-weight:800;text-decoration:none;border-bottom:1px solid rgba(196,181,253,.5)}
+  .cta .mail a:hover{text-shadow:0 0 18px var(--violet-glow)}
+
+  footer{padding:34px 0 46px;border-top:1px solid rgba(167,139,250,.16);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted2);font-size:14px}
+  footer a{color:var(--violet-bright);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">Sato's <span>creator</span></div>
+    <a class="header-cta" href="mailto:info@satoscreator.com">info@satoscreator.com</a>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="eyebrow">Japan Expansion Partner</div>
+    <h1>Your videos.<br><span class="glow">Japan's feed.</span></h1>
+    <p class="lead">
+      We turn your long-form videos and streams into <strong>Japanese-localized short clips</strong>
+      for TikTok and YouTube Shorts — hook-first editing, natural Japanese captions,
+      and cultural context your new audience actually understands.
+      <strong>Zero upfront cost. We start on a 50:50 revenue share.</strong>
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="mailto:info@satoscreator.com?subject=Japan%20expansion%20%E2%80%94%20sample%20clip%20request">Get a free sample clip</a>
+      <a class="btn-ghost" href="#pricing">See pricing</a>
+    </div>
+    <p class="hero-note">We make the sample first, from your own video. You approve it before anything goes public.</p>
+  </div>
+
+  <!-- MARKET -->
+  <section id="market">
+    <div class="kicker">Why Japan, why now</div>
+    <h2>Japan is watching.<br><span class="glow">Almost nobody is localizing for it.</span></h2>
+    <p class="section-lead">
+      Short-form video keeps growing in Japan, and Japanese viewers actively seek out overseas creators —
+      tech and AI explainers, Japan travel, street interviews, business and psychology podcasts, experiments and comedy.
+      The barrier is language, not interest. Creators who show up in Japanese early own the niche;
+      most of your competitors still have no official Japanese presence at all.
+    </p>
+    <div class="stats">
+      <div class="stat">
+        <div class="big">100M+</div>
+        <div class="label">internet users in Japan — one of the world's largest, highest-spending online audiences</div>
+      </div>
+      <div class="stat">
+        <div class="big">45–60s</div>
+        <div class="label">the clip format we ship: one complete story, hook in the first 2 seconds, built for retention</div>
+      </div>
+      <div class="stat">
+        <div class="big">$0</div>
+        <div class="label">upfront cost to start — we earn only when your Japanese channel earns</div>
+      </div>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="num">01 / DEMAND</div>
+        <h3>Japanese fans are already looking for you</h3>
+        <p>Clips about Japan, AI tools, money, work and human psychology travel extremely well in Japanese feeds. If your content touches any of these, there is an audience waiting — <strong>it just can't find you in English.</strong></p>
+      </div>
+      <div class="card">
+        <div class="num">02 / GAP</div>
+        <h3>No official Japanese channel = open territory</h3>
+        <p>Most mid-size overseas creators have no Japanese presence, so fan reposts fill the gap with bad subtitles. An <strong>official, well-localized channel</strong> takes that audience back — and keeps the revenue.</p>
+      </div>
+      <div class="card">
+        <div class="num">03 / FIT</div>
+        <h3>Long-form in, daily clips out</h3>
+        <p>Streams, podcasts and long videos are clip goldmines. One 2-hour session can feed <strong>weeks of daily Shorts and TikToks</strong> without you recording anything new.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMPLES -->
+  <section id="samples">
+    <div class="kicker">Localization samples</div>
+    <h2>Not translation.<br><span class="glow">Rebuilt for Japan.</span></h2>
+    <p class="section-lead">
+      Every clip gets a hook title band, dual English/Japanese captions (so you can verify the meaning yourself),
+      context notes for Japanese viewers, and pacing re-cut for short-form retention.
+      Sample slots below are where your preview clips will live.
+    </p>
+    <div class="samples">
+      <div class="sample">
+        <div class="play"></div>
+        <div class="tag">Sample 01 — Coming soon</div>
+        <h3>Your best moment, in Japanese</h3>
+        <p>45–60s vertical clip · dual EN/JA captions · hook title band</p>
+      </div>
+      <div class="sample">
+        <div class="play"></div>
+        <div class="tag">Sample 02 — Coming soon</div>
+        <h3>Context Japanese viewers need</h3>
+        <p>Cultural notes and intent-true, natural Japanese — never word-for-word</p>
+      </div>
+      <div class="sample">
+        <div class="play"></div>
+        <div class="tag">Sample 03 — Coming soon</div>
+        <h3>Built to be finished</h3>
+        <p>Hook-first structure, silence cuts, captions readable at a glance</p>
+      </div>
+    </div>
+    <p class="sample-note">Want to see your own video here? Send us a link — the first sample is free and stays private until you approve it.</p>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="kicker">How it works</div>
+    <h2>From your archive<br><span class="glow">to a Japanese channel.</span></h2>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <h3>Free sample</h3>
+        <p>We pick a strong moment from your existing videos and produce one Japanese clip. Private link, no posting, no obligation.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3>You approve</h3>
+        <p>Dual captions let you check the meaning. We agree on terms — channel ownership, revenue split, posting pace — in a simple written agreement.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3>We publish daily</h3>
+        <p>We deliver finished Shorts for your own channel, or operate an official Japanese channel for you. We handle clipping, captions and titles.</p>
+      </div>
+      <div class="step">
+        <div class="n">4</div>
+        <h3>You share the upside</h3>
+        <p>Ad revenue, affiliate and sponsorship income from the Japanese channels is split as agreed, with transparent reporting.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="kicker">Pricing</div>
+    <h2>Start at zero.<br><span class="glow">Scale when it works.</span></h2>
+    <p class="section-lead">
+      Three stages, priced in USD. Most creators start with Stage 1 — we take the risk,
+      you keep half of everything the Japanese channels earn.
+    </p>
+    <div class="plans">
+      <div class="plan featured">
+        <div class="badge">Start here</div>
+        <h3>Revenue Share</h3>
+        <div class="price">$0 <small>upfront</small></div>
+        <div class="split">50 : 50 revenue split</div>
+        <ul>
+          <li><strong>Zero production fee</strong> — we invest the work</li>
+          <li>Ad, affiliate &amp; sponsorship net revenue split <strong>50% you / 50% us</strong></li>
+          <li>Shorts delivered for your own channel, or a Japanese channel we operate</li>
+          <li>Regular clip production from your archive</li>
+          <li>For our first partner creators — limited slots</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <div class="badge plain">Stage 2</div>
+        <h3>Hybrid</h3>
+        <div class="price">$300–500 <small>/ month</small></div>
+        <div class="split">70 : 30 revenue split</div>
+        <ul>
+          <li><strong>15–20 clips per month</strong>, guaranteed pace</li>
+          <li>Revenue split <strong>70% you / 30% us</strong></li>
+          <li>Official-brand channel operation</li>
+          <li>Monthly performance report</li>
+          <li>For creators who want predictability</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <div class="badge plain">Stage 3</div>
+        <h3>Full Operation</h3>
+        <div class="price">$1,000–1,500 <small>/ month</small></div>
+        <div class="split">Full Japan operation</div>
+        <ul>
+          <li><strong>30 clips per month</strong> + SNS expansion</li>
+          <li>TikTok, YouTube Shorts &amp; Instagram Reels</li>
+          <li>Analytics and growth reporting included</li>
+          <li>Japan market-entry package</li>
+          <li>For channels with 500K+ subscribers</li>
+        </ul>
+      </div>
+    </div>
+    <p class="pricing-note">
+      Payment via Wise, PayPal, or card payment link (Stripe). Channel ownership and management rights are
+      defined in writing before launch — your brand stays yours.
+    </p>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta">
+    <div class="kicker">Next step</div>
+    <h2>See your video<br><span class="glow">in Japanese first.</span></h2>
+    <p>
+      Send us your channel link. We'll return one finished Japanese sample clip — free, private,
+      and yours to judge. If you like it, we talk terms. If not, no hard feelings.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="mailto:info@satoscreator.com?subject=Japan%20expansion%20%E2%80%94%20sample%20clip%20request&body=Hi%20Sato's%20creator%2C%0A%0AMy%20channel%3A%20%0A%0AI'd%20like%20a%20free%20Japanese%20sample%20clip.%0A">Request my free sample</a>
+    </div>
+    <p class="mail">or write to <a href="mailto:info@satoscreator.com">info@satoscreator.com</a></p>
+  </div>
+
+  <footer>
+    <div>Sato's creator — Japan expansion for overseas creators</div>
+    <div><a href="mailto:info@satoscreator.com">info@satoscreator.com</a> · satoscreator.com</div>
+  </footer>
+
+</div>
+</body>
+</html>
