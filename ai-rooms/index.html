@@ -16,14 +16,14 @@ h1{font-size:28px;line-height:1.4;color:#7dff9a;margin:44px 0 20px}h2{font-size:
 .wide{max-width:960px}.wide h1{font-size:clamp(32px,5vw,44px);line-height:1.2;margin:36px 0 8px}.tag{font-size:20px;color:#7dff9a}.row{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}.wide h2{font-size:24px;margin:0 0 10px}h3{font-size:18px;color:#7dff9a;margin:32px 0 8px}
 .media{display:block;width:100%;height:auto;margin:24px 0;border:1px solid #1d4a2c;border-radius:12px;background:#000}
 .go{display:inline-block;padding:14px 32px;border:1px solid #7dff9a;border-radius:99px;font-size:18px;font-weight:600;text-decoration:none}.main{background:#7dff9a;color:#030805}.go:hover{opacity:.85}
-.note{font-size:14px;color:#8fcfa0;margin:12px 0 0}.box{margin-top:64px;padding-top:40px;border-top:1px solid #1d4a2c}.box ul{margin:0 0 24px}
+.note{font-size:14px;color:#8fcfa0;margin:12px 0 0}.media+.credit{margin:-14px 0 0;font-size:12px}.box{margin-top:64px;padding-top:40px;border-top:1px solid #1d4a2c}.box ul{margin:0 0 24px}
 p{margin:0 0 10px}ul{margin:0;padding-left:1.2em}li{margin-bottom:10px}
 :focus-visible{outline:2px solid #7dff9a;outline-offset:3px}
 footer{margin-top:64px;padding-top:20px;padding-bottom:48px;border-top:1px solid #1d4a2c;font-size:14px;color:#8fcfa0}
 .js section[lang],.js nav[lang]{display:none}.js[lang=ja] [lang=ja],.js[lang=en] [lang=en],.js[lang=ko] [lang=ko]{display:block}nav{display:flex;gap:18px}.js[lang=ja] nav[lang=ja],.js[lang=en] nav[lang=en],.js[lang=ko] nav[lang=ko]{display:flex}</style>
 </head>
 <body>
-<header class="wide"><a class="home" href="index.html"><img src="icon.png" width="44" height="44" alt="AI ROOMS"></a><nav lang="ja"><a href="index.html#support">サポート</a><a href="privacy.html">プライバシーポリシー</a></nav><nav lang="en"><a href="index.html#support">Support</a><a href="privacy.html">Privacy Policy</a></nav><nav lang="ko"><a href="index.html#support">지원</a><a href="privacy.html">개인정보 처리방침</a></nav><div><button value="ja" lang="ja" style="display:inline">日本語</button><button value="en" lang="en" style="display:inline">English</button><button value="ko" lang="ko" style="display:inline">한국어</button></div></header>
+<header class="wide"><a class="home" href="index.html"><img src="icon.png" width="44" height="44" alt="AI ROOMS"></a><nav lang="ja"><a href="support.html">サポート</a><a href="privacy.html">プライバシーポリシー</a><a href="contact.html">お問い合わせ</a></nav><nav lang="en"><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a></nav><nav lang="ko"><a href="support.html">지원</a><a href="privacy.html">개인정보 처리방침</a><a href="contact.html">문의</a></nav><div><button value="ja" lang="ja" style="display:inline">日本語</button><button value="en" lang="en" style="display:inline">English</button><button value="ko" lang="ko" style="display:inline">한국어</button></div></header>
 <main class="wide">
 <section lang="ja">
 <h1>AI ROOMS</h1>
@@ -31,7 +31,8 @@ footer{margin-top:64px;padding-top:20px;padding-bottom:48px;border-top:1px solid
 <p>暗い画面に緑の文字が浮かぶ、書くための部屋です。キーを打つたびに小さな音が返ってきます。</p>
 <p class="row"><a class="go main" href="downloads/AIROOMS-1.1.dmg">無料ダウンロード</a></p>
 <p class="note">Mac版 1.1、macOS 14以降。書くことと基本の整理は無料です。</p>
-<img class="media" src="screen-ja.webp" width="1600" height="1000" alt="AI ROOMSの画面。暗い画面に緑の文字で文章を書いている">
+<video class="media" controls playsinline preload="none" width="1920" height="1080" poster="promo.webp" aria-label="AI ROOMSの宣伝動画"><source src="promo.mp4" type="video/mp4"></video>
+<p class="note credit">動画のタイピング音：<a href="https://mechvibes.com">Mechvibes</a>（© Hai Nguyen、<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）を加工して使用</p>
 <div class="box">
 <h2>Proは買い切り ¥7,800</h2>
 <p>一度の購入で、月々の支払いはありません。無料版をダウンロードしてから、購入後に出るライセンスキーを登録すると使えます。</p>
@@ -46,7 +47,8 @@ footer{margin-top:64px;padding-top:20px;padding-bottom:48px;border-top:1px solid
 <p>A room for writing: a dark screen, glowing green letters, and a small sound that answers every key.</p>
 <p class="row"><a class="go main" href="downloads/AIROOMS-1.1.dmg">Free Download</a></p>
 <p class="note">For Mac, version 1.1. Requires macOS 14 or later. Writing and basic organizing are free.</p>
-<img class="media" src="screen-en.webp" width="1600" height="1000" alt="The AI ROOMS window, with green text on a dark screen">
+<video class="media" controls playsinline preload="none" width="1920" height="1080" poster="promo.webp" aria-label="AI ROOMS promotional video"><source src="promo.mp4" type="video/mp4"></video>
+<p class="note credit">The video is in Japanese. Typing sounds: <a href="https://mechvibes.com">Mechvibes</a> (© Hai Nguyen, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), edited</p>
 <div class="box">
 <h2>Pro: one-time purchase, JPY 7,800</h2>
 <p>Pay once, with no monthly payments. Download the free version, then register the license key shown after your purchase.</p>
@@ -61,7 +63,8 @@ footer{margin-top:64px;padding-top:20px;padding-bottom:48px;border-top:1px solid
 <p>어두운 화면에 초록 글자가 떠오르는, 글쓰기를 위한 방입니다. 키를 누를 때마다 작은 소리가 돌아옵니다.</p>
 <p class="row"><a class="go main" href="downloads/AIROOMS-1.1.dmg">무료 다운로드</a></p>
 <p class="note">Mac용 1.1, macOS 14 이상. 글쓰기와 기본 정리는 무료입니다.</p>
-<img class="media" src="screen-ko.webp" width="1600" height="1000" alt="어두운 화면에 초록 글자로 글을 쓰는 AI ROOMS 화면">
+<video class="media" controls playsinline preload="none" width="1920" height="1080" poster="promo.webp" aria-label="AI ROOMS 홍보 영상"><source src="promo.mp4" type="video/mp4"></video>
+<p class="note credit">영상은 일본어입니다. 타이핑 소리: <a href="https://mechvibes.com">Mechvibes</a>(© Hai Nguyen, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)를 편집하여 사용</p>
 <div class="box">
 <h2>Pro는 한 번만 구입, 7,800엔</h2>
 <p>한 번만 구입하면 되며 매달 내는 요금은 없습니다. 무료 버전을 내려받은 뒤, 구입 후 표시되는 라이선스 키를 등록하면 쓸 수 있습니다.</p>
@@ -70,48 +73,10 @@ footer{margin-top:64px;padding-top:20px;padding-bottom:48px;border-top:1px solid
 <p class="note">웹사이트에서 배포하는 버전에서만 쓸 수 있습니다. App Store 버전에서는 쓸 수 없습니다.</p>
 </div>
 </section>
-<div id="support" class="box">
-<section lang="ja">
-<h2>AI ROOMS サポート</h2>
-<p>Macで使う、文章を書くためのノートアプリです。使い方の質問、不具合の報告、ご要望は、下のメールアドレスへお送りください。</p>
-<h3>お問い合わせ</h3>
-<p><a href="mailto:info@satoscreator.com">info@satoscreator.com</a></p>
-<p>macOSのバージョン、アプリのバージョン、起きたことを書いていただくと、早く調べられます。APIキーと接続トークンは、メールに書かないでください。</p>
-<h3>よくある質問</h3>
-<ul><li><strong>ノートはどこにありますか</strong>：設定の「Vault」に、今の保存先が出ます。ふつうのMarkdownファイルです。同じ画面で、ほかのフォルダに変えられます。</li><li><strong>AIと会話するには（Pro）</strong>：設定の「AI」に、ご自身のClaudeまたはChatGPTのAPIキーを入れて、モデルを選んでください。利用料は各社から請求されます。</li><li><strong>ほかのAIをつなぐには（Pro）</strong>：設定の「接続」でトークンを発行し、出てきたコマンドをターミナルで実行してください。</li><li><strong>音や文字のブレを止めるには</strong>：設定の「音と表示」で変えられます。</li><li><strong>AI ROOMS Proの料金（App Store版）</strong>：月額¥480／年額¥3,800の自動更新サブスクリプションです。無料トライアルはありません。解約しない限り、期間の終わりに自動で更新されます。</li><li><strong>AI ROOMS Proを解約するには</strong>：App Storeのアカウント設定の「サブスクリプション」で解約できます。解約しても、ノートはそのまま残り、書き続けられます。</li><li><strong>ライセンスキーを登録するには（サイトから配布している版）</strong>：設定の「Pro」を開き、購入後の画面に出たキーを貼り付けて「登録」を押してください。App Store版の購入とは別のもので、互いに引き継げません。</li><li><strong>購入を引き継ぐには</strong>：同じApple Accountでサインインし、設定の「Pro」で「購入を復元」を押してください。</li>
-</ul>
-<h3>動作環境</h3>
-<p>macOS 14以降</p>
-</section>
-<section lang="en">
-<h2>AI ROOMS Support</h2>
-<p>AI ROOMS is a note app for writing on the Mac. For questions, bug reports or requests, write to the address below.</p>
-<h3>Contact</h3>
-<p><a href="mailto:info@satoscreator.com">info@satoscreator.com</a></p>
-<p>Tell us your macOS version, the app version and what happened, so that we can look into it faster. Please don't include API keys or connection tokens in your email.</p>
-<h3>Common questions</h3>
-<ul><li><strong>Where are my notes?</strong>: Settings &gt; Vault shows the current folder. Your notes are plain Markdown files. You can choose another folder on the same screen.</li><li><strong>How do I talk with AI? (Pro)</strong>: In Settings &gt; AI, enter your own Claude or ChatGPT API key and choose a model. Usage is billed by each provider.</li><li><strong>How do I connect another AI? (Pro)</strong>: Issue a token in Settings &gt; Connections, then run the command it shows in Terminal.</li><li><strong>How do I turn off the sounds or the text jitter?</strong>: Change them in Settings &gt; Sound &amp; Display.</li><li><strong>How much is AI ROOMS Pro? (App Store version)</strong>: It is an auto-renewing subscription, ¥480 per month or ¥3,800 per year. There is no free trial. Unless you cancel, it renews automatically at the end of each period.</li><li><strong>How do I cancel AI ROOMS Pro?</strong>: Cancel it under Subscriptions in your App Store account settings. Your notes stay as they are, and you can keep writing.</li><li><strong>How do I register my license key? (website version)</strong>: Open Settings &gt; Pro, paste the key shown after your purchase and press Register. It is separate from purchases in the App Store version, and neither carries over to the other.</li><li><strong>How do I restore my purchase?</strong>: Sign in with the same Apple Account, then press "Restore Purchases" in Settings &gt; Pro.</li>
-</ul>
-<h3>Requirements</h3>
-<p>macOS 14 or later</p>
-</section>
-<section lang="ko">
-<h2>AI ROOMS 지원</h2>
-<p>Mac에서 글을 쓰기 위한 노트 앱입니다. 사용법 질문, 문제 신고, 요청 사항은 아래 이메일 주소로 보내 주세요.</p>
-<h3>문의</h3>
-<p><a href="mailto:info@satoscreator.com">info@satoscreator.com</a></p>
-<p>macOS 버전, 앱 버전, 발생한 문제를 적어 주시면 더 빨리 확인할 수 있습니다. API 키와 연결 토큰은 이메일에 쓰지 마세요.</p>
-<h3>자주 묻는 질문</h3>
-<ul><li><strong>노트는 어디에 있나요?</strong>: 설정의 ‘Vault’에 현재 저장 위치가 표시됩니다. 일반 Markdown 파일이며, 같은 화면에서 다른 폴더로 바꿀 수 있습니다.</li><li><strong>AI와 대화하려면?(Pro)</strong>: 설정의 ‘AI’에 본인의 Claude 또는 ChatGPT API 키를 입력하고 모델을 선택해 주세요. 이용 요금은 각 회사에서 청구합니다.</li><li><strong>다른 AI를 연결하려면?(Pro)</strong>: 설정의 ‘연결’에서 토큰을 발급하고, 표시된 명령을 터미널에서 실행해 주세요.</li><li><strong>소리나 글자 흔들림을 끄려면?</strong>: 설정의 ‘소리와 화면’에서 바꿀 수 있습니다.</li><li><strong>AI ROOMS Pro 요금(App Store 버전)</strong>: 월 ¥480／연 ¥3,800의 자동 갱신 구독입니다. 무료 체험은 없습니다. 해지하지 않으면 기간이 끝날 때 자동으로 갱신됩니다.</li><li><strong>AI ROOMS Pro를 해지하려면?</strong>: App Store 계정 설정의 ‘구독’에서 해지할 수 있습니다. 해지해도 노트는 그대로 남으며 계속 쓸 수 있습니다.</li><li><strong>라이선스 키를 등록하려면?(웹사이트 배포 버전)</strong>: 설정의 ‘Pro’를 열고 구입 후 화면에 표시된 키를 붙여넣은 뒤 ‘등록’을 눌러 주세요. App Store 버전의 구입과는 별개이며 서로 이어지지 않습니다.</li><li><strong>구입 항목을 복원하려면?</strong>: 같은 Apple 계정으로 로그인하고 설정의 ‘Pro’에서 ‘구입 항목 복원’을 눌러 주세요.</li>
-</ul>
-<h3>사용 환경</h3>
-<p>macOS 14 이상</p>
-</section>
-</div>
 </main>
 <footer>© 2026 Sato's creator · <a href="mailto:info@satoscreator.com">info@satoscreator.com</a></footer>
 <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get("lang"),n=(navigator.language||"en").slice(0,2);
-function set(l){d.lang=l;document.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.value===l)});document.querySelectorAll("nav a").forEach(function(a){a.search="?lang="+a.closest("nav").lang})}
+function set(l){d.lang=l;document.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.value===l)});document.querySelectorAll("nav a,.home,.go[href^=buy]").forEach(function(a){a.search="?lang="+l})}
 d.className="js";set(/^(ja|en|ko)$/.test(q)?q:/^(ja|ko)$/.test(n)?n:"en");document.querySelectorAll("button").forEach(function(b){b.onclick=function(){set(b.value)}})})()</script>
 </body>
 </html>

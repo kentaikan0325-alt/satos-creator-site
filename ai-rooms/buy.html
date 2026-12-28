@@ -16,14 +16,14 @@ h1{font-size:28px;line-height:1.4;color:#7dff9a;margin:44px 0 20px}h2{font-size:
 .wide{max-width:960px}.wide h1{font-size:clamp(32px,5vw,44px);line-height:1.2;margin:36px 0 8px}.tag{font-size:20px;color:#7dff9a}.row{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}.wide h2{font-size:24px;margin:0 0 10px}h3{font-size:18px;color:#7dff9a;margin:32px 0 8px}
 .media{display:block;width:100%;height:auto;margin:24px 0;border:1px solid #1d4a2c;border-radius:12px;background:#000}
 .go{display:inline-block;padding:14px 32px;border:1px solid #7dff9a;border-radius:99px;font-size:18px;font-weight:600;text-decoration:none}.main{background:#7dff9a;color:#030805}.go:hover{opacity:.85}
-.note{font-size:14px;color:#8fcfa0;margin:12px 0 0}.box{margin-top:64px;padding-top:40px;border-top:1px solid #1d4a2c}.box ul{margin:0 0 24px}
+.note{font-size:14px;color:#8fcfa0;margin:12px 0 0}.media+.credit{margin:-14px 0 0;font-size:12px}.box{margin-top:64px;padding-top:40px;border-top:1px solid #1d4a2c}.box ul{margin:0 0 24px}
 p{margin:0 0 10px}ul{margin:0;padding-left:1.2em}li{margin-bottom:10px}
 :focus-visible{outline:2px solid #7dff9a;outline-offset:3px}
 footer{margin-top:64px;padding-top:20px;padding-bottom:48px;border-top:1px solid #1d4a2c;font-size:14px;color:#8fcfa0}
 .js section[lang],.js nav[lang]{display:none}.js[lang=ja] [lang=ja],.js[lang=en] [lang=en],.js[lang=ko] [lang=ko]{display:block}nav{display:flex;gap:18px}.js[lang=ja] nav[lang=ja],.js[lang=en] nav[lang=en],.js[lang=ko] nav[lang=ko]{display:flex}</style>
 </head>
 <body>
-<header><a class="home" href="index.html"><img src="icon.png" width="44" height="44" alt="AI ROOMS"></a><nav lang="ja"><a href="index.html#support">サポート</a><a href="privacy.html">プライバシーポリシー</a></nav><nav lang="en"><a href="index.html#support">Support</a><a href="privacy.html">Privacy Policy</a></nav><nav lang="ko"><a href="index.html#support">지원</a><a href="privacy.html">개인정보 처리방침</a></nav><div><button value="ja" lang="ja" style="display:inline">日本語</button><button value="en" lang="en" style="display:inline">English</button><button value="ko" lang="ko" style="display:inline">한국어</button></div></header>
+<header><a class="home" href="index.html"><img src="icon.png" width="44" height="44" alt="AI ROOMS"></a><nav lang="ja"><a href="support.html">サポート</a><a href="privacy.html">プライバシーポリシー</a><a href="contact.html">お問い合わせ</a></nav><nav lang="en"><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a></nav><nav lang="ko"><a href="support.html">지원</a><a href="privacy.html">개인정보 처리방침</a><a href="contact.html">문의</a></nav><div><button value="ja" lang="ja" style="display:inline">日本語</button><button value="en" lang="en" style="display:inline">English</button><button value="ko" lang="ko" style="display:inline">한국어</button></div></header>
 <main>
 <section lang="ja">
 <h1>AI ROOMS Pro 買い切りライセンス</h1>
@@ -52,7 +52,7 @@ footer{margin-top:64px;padding-top:20px;padding-bottom:48px;border-top:1px solid
 </main>
 <footer>© 2026 Sato's creator · <a href="mailto:info@satoscreator.com">info@satoscreator.com</a></footer>
 <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get("lang"),n=(navigator.language||"en").slice(0,2);
-function set(l){d.lang=l;document.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.value===l)});document.querySelectorAll("nav a").forEach(function(a){a.search="?lang="+a.closest("nav").lang})}
+function set(l){d.lang=l;document.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.value===l)});document.querySelectorAll("nav a,.home,.go[href^=buy]").forEach(function(a){a.search="?lang="+l})}
 d.className="js";set(/^(ja|en|ko)$/.test(q)?q:/^(ja|ko)$/.test(n)?n:"en");document.querySelectorAll("button").forEach(function(b){b.onclick=function(){set(b.value)}})})()</script>
 </body>
 </html>
