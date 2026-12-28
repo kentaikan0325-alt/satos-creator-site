@@ -9,17 +9,21 @@
 body{margin:0;background:#030805;color:#c9f5d3;font:16px/1.85 -apple-system,"Hiragino Sans","Apple SD Gothic Neo","Noto Sans JP","Noto Sans KR",sans-serif}
 main,header,footer{max-width:720px;margin:0 auto;padding:0 24px}
 header{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding-top:28px;padding-bottom:20px;border-bottom:1px solid #1d4a2c}
-header img{border-radius:9px;margin-right:auto}
+header img{display:block;border-radius:9px}header .home{padding:0;margin-right:auto}
 a{color:#7dff9a;text-underline-offset:4px}header a,button{font:inherit;font-size:14px;color:#8fcfa0;background:none;border:0;padding:10px 2px;cursor:pointer}
 [aria-current],button[aria-pressed=true]{color:#7dff9a;text-decoration:underline;text-underline-offset:6px}
 h1{font-size:28px;line-height:1.4;color:#7dff9a;margin:44px 0 20px}h2{font-size:18px;color:#7dff9a;margin:40px 0 8px}
+.wide{max-width:960px}.wide h1{font-size:clamp(32px,5vw,44px);line-height:1.2;margin:36px 0 8px}.tag{font-size:20px;color:#7dff9a}.row{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}.wide h2{font-size:24px;margin:0 0 10px}h3{font-size:18px;color:#7dff9a;margin:32px 0 8px}
+.media{display:block;width:100%;height:auto;margin:24px 0;border:1px solid #1d4a2c;border-radius:12px;background:#000}
+.go{display:inline-block;padding:14px 32px;border:1px solid #7dff9a;border-radius:99px;font-size:18px;font-weight:600;text-decoration:none}.main{background:#7dff9a;color:#030805}.go:hover{opacity:.85}
+.note{font-size:14px;color:#8fcfa0;margin:12px 0 0}.box{margin-top:64px;padding-top:40px;border-top:1px solid #1d4a2c}.box ul{margin:0 0 24px}
 p{margin:0 0 10px}ul{margin:0;padding-left:1.2em}li{margin-bottom:10px}
 :focus-visible{outline:2px solid #7dff9a;outline-offset:3px}
 footer{margin-top:64px;padding-top:20px;padding-bottom:48px;border-top:1px solid #1d4a2c;font-size:14px;color:#8fcfa0}
 .js section[lang],.js nav[lang]{display:none}.js[lang=ja] [lang=ja],.js[lang=en] [lang=en],.js[lang=ko] [lang=ko]{display:block}nav{display:flex;gap:18px}.js[lang=ja] nav[lang=ja],.js[lang=en] nav[lang=en],.js[lang=ko] nav[lang=ko]{display:flex}</style>
 </head>
 <body>
-<header><img src="icon.png" width="44" height="44" alt="AI ROOMS"><nav lang="ja"><a href="index.html">サポート</a><a href="privacy.html" aria-current=page>プライバシーポリシー</a></nav><nav lang="en"><a href="index.html">Support</a><a href="privacy.html" aria-current=page>Privacy Policy</a></nav><nav lang="ko"><a href="index.html">지원</a><a href="privacy.html" aria-current=page>개인정보 처리방침</a></nav><div><button value="ja" lang="ja" style="display:inline">日本語</button><button value="en" lang="en" style="display:inline">English</button><button value="ko" lang="ko" style="display:inline">한국어</button></div></header>
+<header><a class="home" href="index.html"><img src="icon.png" width="44" height="44" alt="AI ROOMS"></a><nav lang="ja"><a href="index.html#support">サポート</a><a href="privacy.html" aria-current=page>プライバシーポリシー</a></nav><nav lang="en"><a href="index.html#support">Support</a><a href="privacy.html" aria-current=page>Privacy Policy</a></nav><nav lang="ko"><a href="index.html#support">지원</a><a href="privacy.html" aria-current=page>개인정보 처리방침</a></nav><div><button value="ja" lang="ja" style="display:inline">日本語</button><button value="en" lang="en" style="display:inline">English</button><button value="ko" lang="ko" style="display:inline">한국어</button></div></header>
 <main>
 <section lang="ja">
 <h1>AI ROOMS プライバシーポリシー</h1>
