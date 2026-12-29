@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIと一緒にiOSアプリを6本公開するまでの手順 — Sato's creator</title>
+<meta name="description" content="個人開発者がAIと役割分担してiOSアプリ6本をApp Storeに公開するまでの実践手順。アイデア出し、仕様書、実装、審査、公開後の運用まで。">
+<link rel="canonical" href="https://satoscreator.com/articles/ai-ios-apps.html">
+<link rel="icon" type="image/png" href="../logo.png">
+<style>*{margin:0;padding:0;box-sizing:border-box}body{background:#000;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.9}main{max-width:760px;margin:0 auto;padding:72px 24px 96px}a{color:#2997ff;text-decoration:none}a:hover{text-decoration:underline}.back{font-size:13px}h1{font-size:30px;font-weight:700;margin:26px 0 8px;letter-spacing:-.01em;line-height:1.4}.date{color:#a1a1a6;font-size:13px;margin-bottom:48px}h2{font-size:20px;font-weight:600;margin:44px 0 12px}h3{font-size:16px;font-weight:600;margin:28px 0 8px}p,li{font-size:15px;color:#d6d6da}p{margin:12px 0}ul,ol{padding-left:22px;margin:12px 0}li{margin:6px 0}.card{border:1px solid #2c2c2e;border-radius:14px;padding:20px 22px;margin:16px 0}.card h2{margin:0 0 6px;font-size:18px}.rel{margin-top:56px;padding-top:24px;border-top:1px solid #2c2c2e}.rel li{font-size:14px}footer{margin-top:64px;padding-top:24px;border-top:1px solid #2c2c2e;font-size:13px;color:#a1a1a6}footer a{margin-right:18px}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KFWEM5S3YC"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KFWEM5S3YC');</script>
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← 記事一覧</a>
+<h1>AIと一緒にiOSアプリを6本公開するまでの手順</h1>
+<p class="date">2026年12月29日 ／ Sato's creator</p>
+
+<p>Sato's creator では、これまでに STACK LAND、PlateCalc、Dreameans、RESELL NOTE、MonthSum、PROOF の6本のiOSアプリをApp Storeに公開してきました。どれも大きなチームではなく、個人開発です。ただし「一人で全部書いた」わけではありません。AIと役割を分けながら作ってきました。この記事では、その進め方を手順としてまとめます。これから個人でアプリを出してみたい人の参考になればうれしいです。</p>
+<h2>出発点は「小さくても実在する困りごと」</h2>
+<p>アプリ案を考えるときに意識しているのは、ジャンルが小さくても、実際に困っている人がいることです。バーベルのプレート計算、フリマの在庫管理、ひと月の支出の合計、夢の記録。どれも大勢が毎日使うものではありませんが、使う人にとっては毎回面倒な作業です。逆に「なんとなく便利そう」なだけの案は、作っている途中で自分でも理由が分からなくなります。自分が好きな世界——デザインやファッション、クリエイターの道具——に近いテーマだと、長く続けられるというのも実感としてあります。</p>
+<h2>役割分担：調査と仕様、実装、レビュー</h2>
+<p>進め方はだいたい固定しています。まずアイデアの市場調査と仕様書づくり。誰が使うのか、核になる機能は何か、無料と有料の線引きはどこか、を文章にします。次に実装。ここはAIコーディングツールに大きく手伝ってもらいますが、仕様が曖昧だと出てくるものも曖昧になります。だから仕様書の段階で「やらないこと」まで書くのが大事でした。最後にレビューとデバッグ、実機での確認です。シミュレータで動いても、実機のタッチ感や表示崩れは別物なので、ここは省略できません。</p>
+<h2>審査でつまずいたこと</h2>
+<p>App Storeの審査は、思っていたより細かいところを見られます。サブスクリプションを入れる場合は、購入画面に利用規約とプライバシーポリシーへのリンクがあるか、自動更新の説明が書かれているかが問われます。実際に別のアプリでは、購入画面の下部でリンクが切れて見えなかったことが原因で指摘を受けたことがあります。コードには入っているのに、画面の余白の都合で見えていなかった、という種類の失敗です。審査に出す前に、購入画面を実機でスクロールなしに確認する、というチェック項目が増えました。</p>
+<p>また、サポートページとプライバシーポリシーのURLは審査の必須項目です。このサイトに各アプリのページを用意しているのはそのためでもあります。EU向けのトレーダー申告など、地域ごとの手続きも増えていて、公開直前に慌てないよう早めに確認するようにしています。</p>
+<h2>公開してからが本番</h2>
+<p>公開しただけでは、ほとんど誰にも届きません。6本出して分かったのは、「作る」より「売る・知ってもらう」ほうが難しいということです。2026年11月末からは方針を切り替え、ゲーム制作を一旦止めて、知名度を構築する期間にしました。SNSでの発信、noteやSubstackでの記事、個人開発者向けプラットフォーム<a href="miseba.html">MISEBA</a>の運営など、届ける側の仕組みづくりに時間を使っています。ダウンロード数も記録して追跡するようにしました。数字を見ないと、改善のしようがないからです。</p>
+<h2>これから始める人へ</h2>
+<ul>
+<li>最初の1本は、機能を絞って小さく出す。完成度より「審査を通して公開した経験」が効きます。</li>
+<li>仕様書を書く。AIに任せる範囲が広いほど、文章での定義が重要になります。</li>
+<li>審査対策は購入画面・規約リンク・サポートURLの3点を先に固める。</li>
+<li>公開後の発信まで含めて計画する。作って終わりにしない。</li>
+</ul>
+<p>各アプリの詳しい話は、<a href="stack-land.html">STACK LAND</a>や<a href="platecalc.html">PlateCalc</a>など個別の記事に書きました。運営者については<a href="../about.html">こちら</a>をご覧ください。</p>
+
+<div class="rel"><h2>関連記事</h2><ul><li><a href="ai-rooms.html">AI ROOMS開発記 — 書くための部屋を作る</a></li><li><a href="miseba.html">MISEBAを作った理由 — 一人で止まらないために</a></li><li><a href="100days.html">100日チャレンジの振り返り — 毎日ひとつ、小さなWebツール</a></li></ul></div>
+<footer><a href="../index.html">トップ</a><a href="index.html">記事一覧</a><a href="../about.html">運営者について</a><a href="../privacy.html">プライバシーポリシー</a><a href="mailto:info@satoscreator.com">お問い合わせ</a><p>© Sato's creator</p></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100日チャレンジの振り返り — 毎日ひとつ、小さなWebツール — Sato's creator</title>
+<meta name="description" content="毎日ひとつ小さなWebツールを公開する100日チャレンジの振り返り。2026年12月1日開始、続けるための設計とつまずき。">
+<link rel="canonical" href="https://satoscreator.com/articles/100days.html">
+<link rel="icon" type="image/png" href="../logo.png">
+<style>*{margin:0;padding:0;box-sizing:border-box}body{background:#000;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.9}main{max-width:760px;margin:0 auto;padding:72px 24px 96px}a{color:#2997ff;text-decoration:none}a:hover{text-decoration:underline}.back{font-size:13px}h1{font-size:30px;font-weight:700;margin:26px 0 8px;letter-spacing:-.01em;line-height:1.4}.date{color:#a1a1a6;font-size:13px;margin-bottom:48px}h2{font-size:20px;font-weight:600;margin:44px 0 12px}h3{font-size:16px;font-weight:600;margin:28px 0 8px}p,li{font-size:15px;color:#d6d6da}p{margin:12px 0}ul,ol{padding-left:22px;margin:12px 0}li{margin:6px 0}.card{border:1px solid #2c2c2e;border-radius:14px;padding:20px 22px;margin:16px 0}.card h2{margin:0 0 6px;font-size:18px}.rel{margin-top:56px;padding-top:24px;border-top:1px solid #2c2c2e}.rel li{font-size:14px}footer{margin-top:64px;padding-top:24px;border-top:1px solid #2c2c2e;font-size:13px;color:#a1a1a6}footer a{margin-right:18px}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KFWEM5S3YC"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KFWEM5S3YC');</script>
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← 記事一覧</a>
+<h1>100日チャレンジの振り返り — 毎日ひとつ、小さなWebツール</h1>
+<p class="date">2026年12月29日 ／ Sato's creator</p>
+
+<p>2026年12月1日から、毎日ひとつ小さなWebツールを公開する「100日チャレンジ」を始めました。Day 100は2027年3月10日の予定です。この記事では、始めた理由と、続けるための設計、そして実際につまずいたところを振り返ります。</p>
+<h2>なぜ始めたのか</h2>
+<p>きっかけは、作る量を増やしながら知名度も構築したいという考えでした。アプリは審査や実装に時間がかかりますが、Webツールならログイン不要の小さなものを毎日出せます。「毎日公開する」という約束自体が、発信のネタにもなります。Xへの投稿は公開より2日ずらして19時に行う形にし、無理のないリズムを決めました。</p>
+<h2>続けるための設計</h2>
+<ul>
+<li>1日1ツール、ログイン不要、スマホで開いてすぐ使えるもの。</li>
+<li>自分の作業は15分程度に収める想定で、作り込みすぎない。</li>
+<li>日次動画は簡易テンプレート版にし、フル尺の作り込みはアプリリリース時に取っておく。</li>
+<li>差し替え時は全量デプロイし、過去分が消えていないか確認する。</li>
+</ul>
+<p>最後の項目は実際に失敗して学んだことです。部分デプロイをした結果、過去のDayのページが404になり、投稿済みのリンクまで死んでしまいました。以来、デプロイ後は過去分まで含めて表示確認をするようにしています。</p>
+<h2>つまずき：Day 22以降の停滞</h2>
+<p>正直に書くと、Day 22以降の公開が滞り、未公開分が積み重なった時期があります。本業や他のプロダクトと重なると、毎日の小さな約束は真っ先に後回しになります。ここで大事なのは、遅れた分をなかったことにせず、まとめて公開するか、一旦止めて再開日を決め直すかを判断することだと感じています。止まっていることを隠すと、チャレンジ自体の信頼がなくなります。</p>
+<h2>やってみて分かったこと</h2>
+<p>小さなツールでも、毎日出すと「作る筋肉」は確実に付きます。配色パレット、サイズ換算、日付計算、QRコード、フリマの手取り計算など、日常の小さな計算や変換は題材に困りません。また、コード勉強の記録と並行して進めたことで、JavaScriptの基礎——イベント、状態、描画、条件分岐、繰り返し——を実物で確認できました。学んだことは記事やスペースにまとめて、スマホで復習できる形にもしています。</p>
+<p>100日チャレンジは、アプリ開発と並ぶ「作り続ける仕組み」の実験です。全体の活動については<a href="../about.html">運営者について</a>をご覧ください。</p>
+
+<h2>題材の見つけ方</h2>
+<p>毎日作るとなると、題材探しが一番の壁になります。そこで意識したのは、日常の小さな計算や変換に目を向けることです。服のサイズ換算、日付の引き算、営業日の数え方、フリマの手取り計算、色の変換。生活の中の「ちょっと面倒」は無限にあります。コード勉強で学んだ単語や仕組みを、その日のツールで実際に使う形にすると、学習と制作がつながります。確認問題付きで復習できるまとめも作り、学んだことを定着させる工夫をしています。</p>
+<h2>公開の仕組み</h2>
+<p>ツールは静的なWebページとして公開し、URLをDayごとに分けています。投稿文とピン画像を用意して、Xへの投稿は本人が19時に行う運用です。動画は簡易テンプレートで作り、作り込みはアプリのリリース時に回します。仕組みを軽く保つことが、100日続けるための前提でした。遅れが出た時期も含め、記録として残すことで、次に同じ挑戦をするときの設計材料になります。</p>
+<h2>終わりに向けて</h2><p>100日チャレンジの価値は、完走そのものだけでなく、毎日の小さな公開が積み重なって「作れるもの」の幅が広がることにあります。遅れた時期も含めて記録を残し、最終日までどう立て直すかを考え続けること自体が、個人開発の実践です。Day 100の2027年3月10日に向けて、無理のない形で再開と継続の判断をしていきます。作ったツールはサイトから辿れるようにし、後から来た人にも資産として残る形を目指しています。</p><div class="rel"><h2>関連記事</h2><ul><li><a href="ai-ios-apps.html">AIと一緒にiOSアプリを6本公開するまでの手順</a></li><li><a href="miseba.html">MISEBAを作った理由 — 一人で止まらないために</a></li><li><a href="monthsum.html">MonthSum — ひと月の合計をひと目で</a></li></ul></div>
+<footer><a href="../index.html">トップ</a><a href="index.html">記事一覧</a><a href="../about.html">運営者について</a><a href="../privacy.html">プライバシーポリシー</a><a href="mailto:info@satoscreator.com">お問い合わせ</a><p>© Sato's creator</p></footer>
+</main>
+</body>
+</html>

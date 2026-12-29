@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RESELL NOTE — フリマの在庫管理を楽にする — Sato's creator</title>
+<meta name="description" content="フリマ在庫管理アプリRESELL NOTEの紹介。仕入れと販売の記録、手取り計算、そしてAI採寸への大型アップデート構想。">
+<link rel="canonical" href="https://satoscreator.com/articles/resell-note.html">
+<link rel="icon" type="image/png" href="../logo.png">
+<style>*{margin:0;padding:0;box-sizing:border-box}body{background:#000;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.9}main{max-width:760px;margin:0 auto;padding:72px 24px 96px}a{color:#2997ff;text-decoration:none}a:hover{text-decoration:underline}.back{font-size:13px}h1{font-size:30px;font-weight:700;margin:26px 0 8px;letter-spacing:-.01em;line-height:1.4}.date{color:#a1a1a6;font-size:13px;margin-bottom:48px}h2{font-size:20px;font-weight:600;margin:44px 0 12px}h3{font-size:16px;font-weight:600;margin:28px 0 8px}p,li{font-size:15px;color:#d6d6da}p{margin:12px 0}ul,ol{padding-left:22px;margin:12px 0}li{margin:6px 0}.card{border:1px solid #2c2c2e;border-radius:14px;padding:20px 22px;margin:16px 0}.card h2{margin:0 0 6px;font-size:18px}.rel{margin-top:56px;padding-top:24px;border-top:1px solid #2c2c2e}.rel li{font-size:14px}footer{margin-top:64px;padding-top:24px;border-top:1px solid #2c2c2e;font-size:13px;color:#a1a1a6}footer a{margin-right:18px}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KFWEM5S3YC"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KFWEM5S3YC');</script>
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← 記事一覧</a>
+<h1>RESELL NOTE — フリマの在庫管理を楽にする</h1>
+<p class="date">2026年12月29日 ／ Sato's creator</p>
+
+<p>RESELL NOTE は、フリマアプリで物を売る人のための在庫管理アプリです。仕入れた商品、販売価格、手数料を引いた手取りを記録し、「結局いくら儲かったのか」を見えるようにします。</p>
+<h2>フリマ販売の管理の面倒さ</h2>
+<p>フリマで継続的に売っていると、在庫が増えるにつれて管理が崩れます。いくらで仕入れたか、どの媒体に出品したか、手数料と送料を引くといくら残るか。スプレッドシートでもできますが、スマホでその場で記録できるほうが続きます。RESELL NOTE は、その記録を商品ごとに残せる形にしました。</p>
+<h2>手取り計算の考え方</h2>
+<p>販売価格から媒体の手数料と送料を引いた金額が、実際の手取りです。たとえば1,000円で売れて手数料10%なら、送料を引く前で900円。仕入れ値と比較して初めて利益が見えます。こうした計算を毎回暗算するのは面倒で、間違いも起きます。アプリ側で自動計算することで、価格設定の判断も速くなります。</p>
+<h2>大型アップデート構想：撮影でAI採寸</h2>
+<p>次の大きな構想として、服を撮影するだけでAIが採寸し、販売媒体ごとの出品文まで作る機能を検討しています。ここで大事な設計判断がありました。AIは開発者側のものを使わず、ユーザー自身のChatGPTやClaudeを連携して使う形です。APIコストがユーザー側になる代わりに、開発者が利用料を抱え込まない持続可能な形になります。採寸の精度を担保する手順を、連携時にユーザーのAIへ組み込む考えです。仕様は固まり、実装も進んでいますが、実機で1着を通して確認する工程が残っています。</p>
+<p>App Storeで公開中です：<a href="https://apps.apple.com/jp/app/resell-note-%E3%83%95%E3%83%AA%E3%83%9E%E5%9C%A8%E5%BA%AB%E7%AE%A1%E7%90%86/id6830037893">RESELL NOTE</a>。小さな計算道具の<a href="platecalc.html">PlateCalc</a>や<a href="monthsum.html">MonthSum</a>も同じ思想で作っています。</p>
+
+<h2>在庫管理で見るべき数字</h2>
+<p>フリマ販売で大事な数字は、売上ではなく利益です。仕入れ値、販売価格、手数料、送料、そして在庫として残っている金額。この5つが見えていれば、価格設定や仕入れの判断ができます。売れ残りが増えると資金が寝てしまうので、在庫の滞留も見える形にしておくことが重要です。RESELL NOTE は、商品ごとの記録からこうした数字を追えるようにしています。感覚ではなく数字で判断できることが、継続販売の土台になります。</p>
+<h2>出品作業の効率化</h2>
+<p>フリマ販売で一番時間がかかるのは、採寸と出品文の作成です。服なら肩幅、身幅、着丈、袖丈を測り、媒体ごとに文章を整える必要があります。ここをAIで支援できれば、出品のハードルが大きく下がります。ユーザー自身のAIを連携する設計は、コストの持続可能性だけでなく、ユーザーが自分のAIに手順を覚えさせるという新しい使い方の提案でもあります。</p>
+<h2>販売を続けるための仕組み</h2><p>フリマ販売は、続けるほど在庫と記録が増え、管理の仕組みがないと破綻します。RESELL NOTE は、その仕組みをスマホの中に持つための道具です。仕入れから販売、手取りの確認までを一つの場所で追えることで、次に何を仕入れるかの判断も速くなります。AI採寸のような大きな機能追加も、土台の記録がしっかりしているからこそ活きます。地味な管理こそが、販売を事業らしくする部分だと考えています。</p><p>このアプリも含め、Sato's creator の公開アプリはトップページから一覧できます。開発の経緯や他のアプリの紹介も記事にまとめていますので、気になるものがあればあわせてご覧ください。感想や要望は、お問い合わせ先のメールで受け付けています。個人開発のアプリは、使ってくれる人の声が次の改善の材料になります。小さな道具でも、届いた先で役に立っていることが分かると、作り続ける理由になります。</p><div class="rel"><h2>関連記事</h2><ul><li><a href="platecalc.html">PlateCalc — バーベルのプレート計算を一瞬で</a></li><li><a href="monthsum.html">MonthSum — ひと月の合計をひと目で</a></li><li><a href="ai-ios-apps.html">AIと一緒にiOSアプリを6本公開するまでの手順</a></li></ul></div>
+<footer><a href="../index.html">トップ</a><a href="index.html">記事一覧</a><a href="../about.html">運営者について</a><a href="../privacy.html">プライバシーポリシー</a><a href="mailto:info@satoscreator.com">お問い合わせ</a><p>© Sato's creator</p></footer>
+</main>
+</body>
+</html>

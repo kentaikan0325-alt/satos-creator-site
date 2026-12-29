@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI ROOMS開発記 — 書くための部屋を作る — Sato's creator</title>
+<meta name="description" content="Mac向け長文エディタAI ROOMSの開発記。WriteRoom風エディタに整理・リンク・AI会話を足し、タイピング音と直接配布にこだわった話。">
+<link rel="canonical" href="https://satoscreator.com/articles/ai-rooms.html">
+<link rel="icon" type="image/png" href="../logo.png">
+<style>*{margin:0;padding:0;box-sizing:border-box}body{background:#000;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.9}main{max-width:760px;margin:0 auto;padding:72px 24px 96px}a{color:#2997ff;text-decoration:none}a:hover{text-decoration:underline}.back{font-size:13px}h1{font-size:30px;font-weight:700;margin:26px 0 8px;letter-spacing:-.01em;line-height:1.4}.date{color:#a1a1a6;font-size:13px;margin-bottom:48px}h2{font-size:20px;font-weight:600;margin:44px 0 12px}h3{font-size:16px;font-weight:600;margin:28px 0 8px}p,li{font-size:15px;color:#d6d6da}p{margin:12px 0}ul,ol{padding-left:22px;margin:12px 0}li{margin:6px 0}.card{border:1px solid #2c2c2e;border-radius:14px;padding:20px 22px;margin:16px 0}.card h2{margin:0 0 6px;font-size:18px}.rel{margin-top:56px;padding-top:24px;border-top:1px solid #2c2c2e}.rel li{font-size:14px}footer{margin-top:64px;padding-top:24px;border-top:1px solid #2c2c2e;font-size:13px;color:#a1a1a6}footer a{margin-right:18px}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KFWEM5S3YC"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KFWEM5S3YC');</script>
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← 記事一覧</a>
+<h1>AI ROOMS開発記 — 書くための部屋を作る</h1>
+<p class="date">2026年12月29日 ／ Sato's creator</p>
+
+<p>AI ROOMS は、Macで長文を書くためのアプリです。名前のとおり「部屋」のように、書く場所ごとに雰囲気を変えられることを目指しました。土台にあるのは、余計なものを削ぎ落として文章だけに向き合えるエディタの思想です。そこに、メモの整理、リンクでつなぐ仕組み、AIとの会話を足しています。</p>
+<h2>なぜ作ったのか</h2>
+<p>文章を書く道具は世の中にたくさんあります。ただ、自分の使い方だと、書く場所と整理する場所とAIに相談する場所がバラバラで、行き来するたびに集中が切れていました。長文エディタを中心に、サイドバーでの整理、検索、タグ、メモ同士のリンクとバックリンク、そしてアプリ内でのAI会話までを一つの部屋にまとめたかった。それが AI ROOMS の出発点です。UIは日本語・英語・韓国語の3言語に対応しています。</p>
+<h2>音へのこだわり</h2>
+<p>このアプリで一番時間をかけたのは、実はタイピング音です。打鍵音は、書く体験の気持ちよさを大きく左右します。Signature、Blue Switch、Red Switch、Brown Switch、Black Switch、Purple Switch、Topre Style、Oreo Switch、Cream Switch と9種類の音を用意し、無料版でも Signature と Red Switch が使えます。素材の権利確認も丁寧に行い、ライセンス表記をアプリ内に同梱しています。「音が違う」と感じたら作り直す、という基準で進めました。宣伝動画も日英韓の縦横6本とレトロPC風6本を作りましたが、音の権利確認が済むまでは投稿しない、という順序を守っています。</p>
+<h2>料金の考え方</h2>
+<p>App Store版は月額480円・年額3,800円のサブスクリプションで、無料トライアルはありません。無料版でも執筆と基本的な整理は止めません。書くこと自体を人質に取るような設計にはしたくなかったからです。有料で解放されるのは、iCloud同期、音と色テーマの追加、AI部屋の複数作成、執筆統計、集中タイマーの記録、PDF/HTML書き出し、AI連携などです。</p>
+<h2>直接配布という選択</h2>
+<p>2026年12月、App Storeの審査を待つだけでなく、公式サイトから直接配布する形も始めました。Developer ID署名と公証を通したDMGをサイトで配り、Pro版は買い切り7,800円のライセンスキー方式です。自動アップデートは付けず、起動時にバージョン確認の通知を出してダウンロードへ誘導する形にしました。審査の待ち時間に左右されず、修正したらすぐ差し替えられるのは、個人開発にとって大きな自由です。購入からキー表示までの流れは、決済サービスとライセンス発行の仕組みを組み合わせて自動化しています。</p>
+<h2>これから</h2>
+<p>v1.1ではラベルの色分け、ピン留め、ゴミ箱、Touch IDロック、メモの入れ子、レトロPC風テーマなどを実装済みです。Notion形式での共有やカレンダー連携はこれからの課題です。詳しくは<a href="../ai-rooms/">AI ROOMSのページ</a>をご覧ください。開発全体の進め方は<a href="ai-ios-apps.html">こちらの記事</a>にまとめています。</p>
+
+<h2>書く体験を邪魔しない設計</h2>
+<p>エディタで大事にしたのは、書いている最中に余計なものが目に入らないことです。整理のためのサイドバーやAIとの会話は、必要なときに開ける場所に置き、本文の画面はできるだけ静かに保ちます。ラベルの色分けやピン留め、メモの入れ子といった整理機能は、書いた後の片付けを楽にするためのもので、書く瞬間の集中とは分けて考えています。初期カラーを選べるようにしたのも、開いた瞬間の雰囲気が「自分の部屋」らしくなるためです。レトロPC風テーマはPro枠ですが、懐かしい画面で書く楽しさも、続けられる理由のひとつだと思っています。</p>
+<h2>日本語入力への配慮</h2>
+<p>日本語で長文を書く道具として、IME変換中のEnterが誤爆しないことは必須でした。変換確定のEnterで意図しない動作が起きると、文章を書くリズムが崩れます。実機で実際に打って確認し、変換確定と通常のEnterが正しく区別されることを確かめています。こうした地味な確認の積み重ねが、毎日使う道具の信頼につながります。韓国語や英語で書く場合も含め、3言語のUIで表示崩れがないかを確認しながら進めています。</p>
+<div class="rel"><h2>関連記事</h2><ul><li><a href="ai-ios-apps.html">AIと一緒にiOSアプリを6本公開するまでの手順</a></li><li><a href="miseba.html">MISEBAを作った理由 — 一人で止まらないために</a></li><li><a href="dreameans.html">Dreameans — 夢を記録する日記アプリ</a></li></ul></div>
+<footer><a href="../index.html">トップ</a><a href="index.html">記事一覧</a><a href="../about.html">運営者について</a><a href="../privacy.html">プライバシーポリシー</a><a href="mailto:info@satoscreator.com">お問い合わせ</a><p>© Sato's creator</p></footer>
+</main>
+</body>
+</html>
